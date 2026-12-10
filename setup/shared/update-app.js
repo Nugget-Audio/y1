@@ -134,7 +134,7 @@ async function buildUpdateFilesMap() {
   if ($("#updSyncClock").checked) {
     const now = new Date();
     const epoch = Math.floor(now.getTime() / 1000) - now.getTimezoneOffset() * 60;
-    filesMap["setup.cfg"] = `# Nugget Y1 Update Mode Config\nepoch=${epoch}\n`;
+    filesMap["setup.nug"] = `# Nugget Y1 Update Mode Config\nepoch=${epoch}\n`;
   }
 
   return filesMap;

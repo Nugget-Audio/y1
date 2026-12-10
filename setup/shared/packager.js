@@ -513,46 +513,79 @@ export async function pickAndVerifyY1Drive({ onMissingMarker }) {
 
 /**
  * Writes all setup/update files directly into the Y1 root directory
- * (creating Pictures/, Rockbox/Theme/, Rockbox/Setting/ as needed)
- * instead of wrapping them in drag_to_device.zip.
+ * (creating Pictures/, Rockbox/Theme/, Rockbox/Setting/ as needed).
+ * If Chromium's File System Access API blocks a file extension (e.g. `.cfg`
+ * throws "Name is not allowed"), automatically falls back to writing
+ * drag_to_device.zip (STORE level 0) directly to the Y1 root instead.
  */
 export async function writeFilesDirectlyToDirectory(dirHandle, filesMap, onStage) {
   const enc = new TextEncoder();
-  const entries = Object.entries(filesMap);
+  // Try small config files first so any browser extension block (e.g. .cfg) fails fast
+  // before writing the large rockbox_sdcard.zip.
+  const entries = Object.entries(filesMap).sort(([a], [b]) => {
+    const aIsBig = a === "rockbox_sdcard.zip" ? 1 : 0;
+    const bIsBig = b === "rockbox_sdcard.zip" ? 1 : 0;
+    return aIsBig - bIsBig;
+  });
+
+  const createdFiles = [];
   let totalBytes = 0;
 
   onStage?.("writing");
 
-  for (const [relPath, rawData] of entries) {
-    const data = rawData instanceof Uint8Array ? rawData : enc.encode(String(rawData));
-    const parts = relPath.split("/").filter(Boolean);
-    const fileName = parts.pop();
+  try {
+    for (const [relPath, rawData] of entries) {
+      const data = rawData instanceof Uint8Array ? rawData : enc.encode(String(rawData));
+      const parts = relPath.split("/").filter(Boolean);
+      const fileName = parts.pop();
 
-    let targetDir = dirHandle;
-    for (const dirName of parts) {
-      targetDir = await targetDir.getDirectoryHandle(dirName, { create: true });
+      let targetDir = dirHandle;
+      for (const dirName of parts) {
+        targetDir = await targetDir.getDirectoryHandle(dirName, { create: true });
+      }
+
+      const fileHandle = await targetDir.getFileHandle(fileName, { create: true });
+      const writable = await fileHandle.createWritable();
+      try {
+        await writable.write(data);
+        if (relPath === entries[entries.length - 1][0]) {
+          onStage?.("flushing");
+        }
+        await writable.close();
+        createdFiles.push({ dir: targetDir, name: fileName });
+        totalBytes += data.byteLength;
+      } catch (err) {
+        try {
+          await writable.abort();
+        } catch {
+          // ignore
+        }
+        throw err;
+      }
     }
 
-    const fileHandle = await targetDir.getFileHandle(fileName, { create: true });
-    const writable = await fileHandle.createWritable();
-    try {
-      await writable.write(data);
-      if (relPath === entries[entries.length - 1][0]) {
-        onStage?.("flushing");
-      }
-      await writable.close();
-      totalBytes += data.byteLength;
-    } catch (err) {
-      try {
-        await writable.abort();
-      } catch {
-        // ignore
-      }
+    return totalBytes;
+  } catch (err) {
+    const isNameBlocked =
+      err?.name === "TypeError" && /name is not allowed/i.test(err?.message || "");
+    if (!isNameBlocked) {
       throw err;
     }
-  }
 
-  return totalBytes;
+    // Clean up any partial files written before the blocked filename
+    for (const item of createdFiles) {
+      try {
+        await item.dir.removeEntry(item.name);
+      } catch {
+        // ignore cleanup errors
+      }
+    }
+
+    // Chromium blocks creating .cfg files directly; write drag_to_device.zip instead
+    const zipBytes = await buildDragToDeviceZip(filesMap);
+    await writeZipToDirectory(dirHandle, zipBytes, onStage);
+    return zipBytes.byteLength;
+  }
 }
 
 export async function writeZipToDirectory(dirHandle, zipBytes, onStage) {

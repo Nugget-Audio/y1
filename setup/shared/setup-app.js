@@ -821,7 +821,7 @@ async function buildSetupFilesMap() {
 
   const filesMap = {
     "rockbox_sdcard.zip": sdcardBytes,
-    "setup.cfg": buildSetupCfg(),
+    "setup.nug": buildSetupCfg(),
   };
 
   if (state.bootRawBytes) {
@@ -835,7 +835,7 @@ async function buildSetupFilesMap() {
   }
   const rbPrefsText = buildRockboxPreferencesCfg();
   if (rbPrefsText) {
-    filesMap["Rockbox/Setting/preferences.cfg"] = rbPrefsText;
+    filesMap["Rockbox/Setting/preferences.nug"] = rbPrefsText;
   }
 
   return filesMap;

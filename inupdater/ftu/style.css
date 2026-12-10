@@ -6,12 +6,12 @@ body {
   margin: 0;
 }
 main {
-  height: calc(100vh - 40px);
+  height: calc(100vh - 96px);
   overflow-y: auto;
   scroll-snap-type: y mandatory;
   overscroll-behavior-y: contain;
   width: calc(100% - 50px);
-  margin: 40px auto auto auto;
+  margin: 96px auto auto auto;
 }
 main > .window {
   min-height: calc(100% - 70px);
@@ -165,7 +165,7 @@ img {
   z-index: 10;
   left: 50%;
   transform: translateX(-50%);
-  top: 0;
+  top: 56px;
 }
 .header-container {
   display: flex;
@@ -506,3 +506,100 @@ img {
 .lang-btn:hover { background: var(--lime); }
 
 html[lang="ko"] body { word-break: keep-all; }
+
+/* ---------- Permanent MeUI Preview Banner ---------- */
+.meui-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 25;
+  background: #b6f1fa;
+  padding: 8px 14px;
+  font-family: "Wanted Sans Variable", "Wanted Sans", -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+
+.meui-banner-inner {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  background: #eafafa;
+  color: #303f42;
+  border-radius: 999px;
+  padding: 6px 10px 6px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.meui-banner-badge {
+  background: #ccebeb;
+  color: #303f42;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.meui-banner-text {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #303f42;
+}
+
+.meui-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #e8b6fb;
+  color: #3e2f42;
+  border: 2px solid #303f42;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+.meui-banner-cta:hover {
+  opacity: 0.9;
+}
+
+@media (prefers-color-scheme: dark) {
+  .meui-banner {
+    background: #27484d;
+  }
+  .meui-banner-inner {
+    background: #396565;
+    color: #dffaff;
+  }
+  .meui-banner-badge {
+    background: #588181;
+    color: #dffaff;
+  }
+  .meui-banner-text {
+    color: #dffaff;
+  }
+  .meui-banner-cta {
+    background: #9c7ba8;
+    color: #fadfff;
+    border-color: #dffaff;
+  }
+}
+
+@media (max-width: 600px) {
+  .meui-banner-inner {
+    border-radius: 20px;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .header {
+    top: 76px;
+  }
+  main {
+    margin-top: 116px;
+    height: calc(100vh - 116px);
+  }
+}

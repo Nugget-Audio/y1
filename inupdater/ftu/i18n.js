@@ -20,6 +20,12 @@
 
 const TRANSLATIONS = [
 
+  /* ---------- MeUI Preview Banner ---------- */
+  [`Preview`, `미리보기`],
+  [`Test the new Innioasis Y1 Setup UI`, `새로운 Innioasis Y1 설정 UI를 체험해 보세요`],
+  [`Try New Setup`, `새 설정 UI 열기`],
+  [`Try New Updater`, `새 업데이터 UI 열기`],
+
   /* ---------- Hero ---------- */
   [`Welcome to Nugget for Y1`, `Nugget for Y1에 오신 것을 환영해요`],
   [`Please read the steps below to finalize the installation.`, `설치를 완료하려면 아래 단계를 읽어 주세요.`],
