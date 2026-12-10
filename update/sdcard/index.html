@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-title-key="upd.pageTitle">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Update Your Innioasis Y1</title>
+  <link rel="icon" type="image/png" href="../../favi.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+  <link rel="stylesheet" href="../../setup/shared/setup.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="../../setup/shared/update-app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../">
+        <img class="brand-icon" src="../../favi.png" alt="">
+        <span data-i18n="brand.name">Innioasis Y1</span>
+      </a>
+      <button type="button" class="lang-btn" id="langBtn">
+        <i data-lucide="globe"></i>
+        <span>한국어</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="sheet">
+      <div class="step-icon-badge icon-lg" aria-hidden="true"><i data-lucide="refresh-cw"></i></div>
+      <h1 data-i18n="upd.title">Update Your Innioasis Y1</h1>
+      <p class="lead" data-i18n="upd.lead">Install the latest system files to match your updated firmware. Your music, themes, and settings will stay intact.</p>
+
+      <div class="field" style="align-items:center;">
+        <label class="toggle-inline">
+          <input type="checkbox" id="updSyncClock" checked>
+          <span data-i18n="upd.syncClock">Sync device clock to computer time</span>
+        </label>
+      </div>
+
+      <div class="transfer-box">
+        <p class="note" id="fsaCapabilityNote" style="margin-bottom:10px;"></p>
+
+        <div id="fetchErrorBox" class="banner banner-warn" hidden>
+          <span id="fetchErrorText"></span>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; width:100%; margin-top:6px;">
+            <a id="releaseDownloadLink" href="https://github.com/norocoral/nugget-y1/releases/latest/download/rockbox_sdcard.zip" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
+              <i data-lucide="download"></i>
+              <span data-i18n="rev.downloadReleaseBtn">Download rockbox_sdcard.zip</span>
+            </a>
+            <label for="localSdcardInput" class="btn btn-primary btn-sm">
+              <i data-lucide="folder-open"></i>
+              <span data-i18n="rev.sourceLocalBtn">Select local rockbox_sdcard.zip</span>
+            </label>
+            <input type="file" id="localSdcardInput" accept=".zip,application/zip" class="visually-hidden">
+          </div>
+        </div>
+
+        <div class="transfer-actions">
+          <button type="button" class="btn btn-primary" id="writeDirectBtn">
+            <i data-lucide="hard-drive-download"></i>
+            <span data-i18n="upd.writeDirectBtn">Update Innioasis Y1</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="downloadZipBtn">
+            <i data-lucide="download"></i>
+            <span data-i18n="upd.downloadBtn">Download Update File</span>
+          </button>
+        </div>
+
+        <div id="transferProgressWrap" hidden style="margin-top:16px;">
+          <progress class="download-progress" id="transferProgress" max="100" value="0"></progress>
+        </div>
+
+        <div id="transferStatus" class="banner banner-info" role="status" aria-live="polite" hidden style="margin-top:14px;"></div>
+      </div>
+
+      <div id="ejectSection" class="transfer-box" hidden>
+        <h3 data-i18n="eject.title">Safely Eject Your Innioasis Y1</h3>
+        <p class="note" data-i18n="eject.lead">Once ejected and unplugged, your Y1 will automatically finish setup and restart.</p>
+        <div class="eject-grid">
+          <article class="eject-card" data-os="windows">
+            <h4 data-i18n="eject.win.title">Windows</h4>
+            <p class="note" data-i18n="eject.win.body">Click the Safely Remove Hardware icon in the taskbar, select your Y1, and unplug once it says Safe to Remove.</p>
+          </article>
+          <article class="eject-card" data-os="macos">
+            <h4 data-i18n="eject.mac.title">macOS</h4>
+            <p class="note" data-i18n="eject.mac.body">In Finder, click the Eject button next to your Y1 in the sidebar before unplugging.</p>
+          </article>
+          <article class="eject-card" data-os="linux">
+            <h4 data-i18n="eject.linux.title">Linux</h4>
+            <p class="note" data-i18n="eject.linux.body">Click Eject in your file manager before unplugging the USB cable.</p>
+          </article>
+        </div>
+      </div>
+
+      <p style="margin-top:18px;">
+        <a href="../../setup/sdcard/" style="display:inline-flex;align-items:center;gap:6px;">
+          <span data-i18n="upd.fullSetupLink">Want to change all settings? Open First-Time Setup</span>
+          <i data-lucide="arrow-right"></i>
+        </a>
+      </p>
+    </section>
+  </main>
+
+  <dialog class="confirm-dialog" id="driveWarnDialog" aria-labelledby="driveWarnTitle">
+    <h3 id="driveWarnTitle" data-i18n="dlg.title">Check Your Drive</h3>
+    <p id="driveWarnFolder" class="note" hidden style="margin-bottom:8px;"></p>
+    <p data-i18n="dlg.body">This doesn't look like your Innioasis Y1 drive. Are you sure you selected the Y1?</p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-secondary btn-sm" id="driveWarnCancel" data-i18n="common.cancel">Cancel</button>
+      <button type="button" class="btn btn-primary btn-sm" id="driveWarnConfirm" data-i18n="dlg.confirm">Yes, Continue</button>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,10 @@
+[
+  { "name": "iRB Classic (CJK)", "file": "iRB_Classic_With_CJK.zip", "image": "wps-01.png" },
+  { "name": "Themify 2", "file": "Themify_2_rockbox_themesite.zip", "image": "wps-themify_wps.png" },
+  { "name": "AdwaitaPod", "file": "adwaitapod.zip", "image": "wps-adwaitapod_01.png" },
+  { "name": "Interpod", "file": "Interpod.zip", "image": "wps-0.png" },
+  { "name": "PodOne", "file": "PodOne-r75-themesite.zip", "image": "wps-wps.png" },
+  { "name": "bunnyPod", "file": "bunnyPod.zip", "image": "wps-bunnywps1.png" },
+  { "name": "CrazyBitMono", "file": "CrazyBitMono.zip", "image": "wps-wpsjpop.png" },
+  { "name": "SNARTYNEON", "file": "SNARTYNEON.zip", "image": "wps-dump_260215-172745.png" }
+]

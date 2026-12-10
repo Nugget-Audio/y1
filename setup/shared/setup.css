@@ -1,0 +1,1309 @@
+/* =========================================================
+   Innioasis Y1 — MeUI Design System Stylesheet
+   Exact MeUI palette, borderless surfaces, centered layout,
+   and Wanted Sans typography (Light & Dark).
+   ========================================================= */
+
+:root {
+  color-scheme: light dark;
+  --bg: #b6f1fa;
+  --surface: #eafafa;
+  --surface-hi: #ccebeb;
+  --border: #89b6bc;
+  --border-hi: #303f42;
+  --accent: #e8b6fb;
+  --accent-text: #3e2f42;
+  --sel-bg: #ccebeb;
+  --sel-text: #303f42;
+  --modal-bg: #eafafa;
+  --modal-hi: #ccebeb;
+  --text: #303f42;
+  --text-dim: #4b6166;
+  --text-muted: #5d767b;
+  --success: #69e484;
+  --success-text: #1c4a27;
+  --warn: #f9d4b7;
+  --warn-text: #5a3418;
+  --danger: #e11d48;
+  --danger-bg: #ffe4e8;
+  --key-bg: #ffffff;
+
+  --radius-modal: 30px;
+  --radius-card: 24px;
+  --radius-control: 18px;
+  --radius-pill: 999px;
+
+  --font-sans: "Wanted Sans Variable", "Wanted Sans", -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #27484d;
+    --surface: #396565;
+    --surface-hi: #588181;
+    --border: #89b6bc;
+    --border-hi: #dffaff;
+    --accent: #9c7ba8;
+    --accent-text: #fadfff;
+    --sel-bg: #588181;
+    --sel-text: #dffaff;
+    --modal-bg: #396565;
+    --modal-hi: #588181;
+    --text: #dffaff;
+    --text-dim: #b6dee4;
+    --text-muted: #89b6bc;
+    --success: #6bb37a;
+    --success-text: #0f2b15;
+    --warn: #b3846b;
+    --warn-text: #fff2eb;
+    --danger: #f43f5e;
+    --danger-bg: rgba(244, 63, 94, 0.22);
+    --key-bg: #477474;
+  }
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvb;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  accent-color: var(--accent);
+}
+
+html[lang="ko"] body {
+  word-break: keep-all;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--border-hi);
+  outline-offset: 2px;
+}
+
+/* Lucide icon alignment */
+svg.lucide {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+  flex-shrink: 0;
+}
+
+.icon-lg svg.lucide {
+  width: 24px;
+  height: 24px;
+}
+
+/* ---------- MeUI Pill Topbar (Borderless) ---------- */
+.topbar {
+  inline-size: 100%;
+  max-inline-size: 720px;
+  margin-inline: auto;
+  margin-block-start: 16px;
+  padding-inline: 16px;
+  flex-shrink: 0;
+}
+
+.topbar-inner {
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.topbar-inner.is-centered {
+  justify-content: center;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  background: var(--accent);
+  color: var(--accent-text);
+  padding: 6px 16px 6px 10px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.brand-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: block;
+}
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface-hi);
+  border: 0;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.lang-btn:hover {
+  outline: 2px solid var(--border-hi);
+}
+
+/* ---------- Main Sheet (Borderless, Fixed-Size & Vertically Centered) ---------- */
+.page {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  align-items: center;
+  inline-size: 100%;
+  max-inline-size: 820px;
+  margin-inline: auto;
+  padding: 16px 16px 32px;
+}
+
+.sheet {
+  inline-size: 100%;
+  background: var(--surface);
+  border-radius: var(--radius-modal);
+  padding: 32px 34px 28px;
+  text-align: center;
+}
+
+.sheet:has(#setupForm) {
+  display: flex;
+  flex-direction: column;
+  block-size: clamp(560px, 74dvb, 880px);
+  padding: 28px 34px 24px;
+}
+
+#setupForm {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Typography ---------- */
+h1,
+h2 {
+  font-size: clamp(1.5rem, 3.2vw, 1.95rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0 0 8px;
+  color: var(--text);
+}
+
+h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 6px;
+  color: var(--text);
+}
+
+h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: var(--text);
+}
+
+p {
+  margin: 0 0 14px;
+}
+
+a {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lead {
+  font-size: 0.98rem;
+  color: var(--text-dim);
+  margin: 0 auto 24px;
+  max-width: 520px;
+}
+
+.note {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.step-icon-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 20px;
+  background: var(--accent);
+  color: var(--accent-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+}
+
+/* ---------- Pure Dot Indicator (Non-clickable, No Numbers) ---------- */
+.step-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  flex-shrink: 0;
+}
+
+.step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-hi);
+  transition: width 0.2s ease, background-color 0.2s ease;
+  pointer-events: none;
+  user-select: none;
+}
+
+.step-dot.is-done {
+  background: var(--text-muted);
+}
+
+.step-dot.is-current {
+  width: 20px;
+  height: 14px;
+  background: var(--accent);
+}
+
+/* ---------- Step Panels (Vertically Centered Inside Fixed Sheet) ---------- */
+.step-panel {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  padding-block: 6px;
+  padding-inline: 4px;
+}
+
+.step-panel > * {
+  flex-shrink: 0;
+}
+
+.step-panel[hidden] {
+  display: none !important;
+}
+
+.step-heading {
+  outline: none;
+}
+
+/* ---------- Choice Cards (Borderless until selected) ---------- */
+.card-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 auto 18px;
+  text-align: left;
+}
+
+.card-fieldset > legend {
+  width: 100%;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.choice-grid.cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.choice-grid.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.choice-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  background: var(--key-bg);
+  border: 2px solid transparent;
+  border-radius: var(--radius-card);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.choice-card:hover {
+  background: var(--surface-hi);
+}
+
+.choice-card:has(input:checked) {
+  background: var(--sel-bg);
+  color: var(--sel-text);
+  border-color: var(--border-hi);
+}
+
+.choice-card:has(input:focus-visible) {
+  outline: 2.5px solid var(--border-hi);
+  outline-offset: 2px;
+}
+
+.choice-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.choice-card input[type="radio"],
+.choice-card input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.choice-title {
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.choice-badge {
+  margin-inline-start: auto;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: var(--accent);
+  color: var(--accent-text);
+  border-radius: var(--radius-pill);
+  padding: 2px 9px;
+}
+
+.choice-desc {
+  font-size: 0.87rem;
+  color: var(--text-dim);
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* ---------- Form Fields (Centered block, left-aligned inputs) ---------- */
+.form-stack {
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-block-end: 16px;
+  text-align: left;
+}
+
+.field label,
+.field-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+input[type="text"],
+input[type="password"],
+input[type="datetime-local"],
+select,
+textarea {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  color: var(--text);
+  background: var(--key-bg);
+  border: 2px solid transparent;
+  border-radius: var(--radius-control);
+  padding: 10px 14px;
+  min-height: 46px;
+  width: 100%;
+  transition: border-color 0.15s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--border-hi);
+  outline: none;
+}
+
+textarea {
+  min-height: 104px;
+  resize: vertical;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.input-row input {
+  flex: 1;
+}
+
+.toggle-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--key-bg);
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.92rem;
+  min-height: 46px;
+  cursor: pointer;
+}
+
+.toggle-inline input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+.range-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.range-row input[type="range"] {
+  flex: 1;
+  min-height: 36px;
+}
+
+.range-value {
+  min-width: 64px;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: var(--surface-hi);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+}
+
+.field-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  text-align: left;
+}
+
+/* ---------- Collapsible <details> (Borderless) ---------- */
+details.panel-details {
+  background: var(--key-bg);
+  border-radius: var(--radius-card);
+  margin: 14px auto;
+  overflow: hidden;
+  text-align: left;
+  flex-shrink: 0;
+  inline-size: 100%;
+}
+
+details.panel-details[open] {
+  overflow: visible;
+}
+
+details.panel-details > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 18px;
+  font-weight: 600;
+  font-size: 0.93rem;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+}
+
+details.panel-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.panel-details > summary::before {
+  content: "";
+  display: inline-block;
+  width: 0.52em;
+  height: 0.52em;
+  flex-shrink: 0;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+details.panel-details[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.panel-details > summary::before {
+    transition: transform 0.18s ease;
+  }
+  details.panel-details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+    transition: block-size 0.24s ease, content-visibility 0.24s allow-discrete;
+  }
+  details.panel-details:not([open])::details-content {
+    block-size: 0;
+  }
+}
+
+.details-body {
+  padding: 8px 18px 18px;
+}
+
+/* ---------- Buttons (MeUI Pill Buttons) ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 22px;
+  min-height: 44px;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.btn-primary:hover:not(:disabled) {
+  opacity: 0.92;
+  text-decoration: none;
+}
+
+.btn-secondary {
+  background: var(--surface-hi);
+  color: var(--text);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--border-hi);
+  text-decoration: none;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-dim);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-hi);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.btn-sm {
+  padding: 7px 14px;
+  min-height: 36px;
+  font-size: 0.86rem;
+}
+
+.btn-icon {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+/* ---------- Step Navigation ---------- */
+.step-nav {
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  margin-block-start: 16px;
+  padding-block-start: 16px;
+}
+
+.step-nav-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Media Upload & Borderless 4:3 Preview ---------- */
+.media-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.device-canvas {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 4 / 3;
+  display: block;
+  border-radius: 18px;
+  background: var(--surface-hi);
+  object-fit: cover;
+}
+
+.dropzone {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  padding: 22px 18px;
+  background: var(--key-bg);
+  border-radius: var(--radius-card);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.dropzone:hover,
+.dropzone.is-dragover {
+  background: var(--sel-bg);
+}
+
+.dropzone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+/* ---------- Built-in RB_Themes Gallery ---------- */
+.theme-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+/* ---------- Authentic MeUI Light / Dark Mini Preview (Step 7) ---------- */
+.ui-preview-box {
+  border-radius: 16px;
+  padding: 10px;
+  margin-top: 8px;
+  font-size: 0.78rem;
+}
+
+.ui-preview-light {
+  background: #b6f1fa;
+  color: #303f42;
+}
+
+.ui-preview-dark {
+  background: #27484d;
+  color: #dffaff;
+}
+
+.ui-preview-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  padding: 4px 10px;
+  margin-bottom: 6px;
+  border-radius: 999px;
+}
+
+.ui-preview-light .ui-preview-bar {
+  background: #eafafa;
+}
+
+.ui-preview-dark .ui-preview-bar {
+  background: #396565;
+}
+
+.ui-preview-pill {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+}
+
+.ui-preview-light .ui-preview-pill {
+  background: #e8b6fb;
+  color: #3e2f42;
+}
+
+.ui-preview-dark .ui-preview-pill {
+  background: #9c7ba8;
+  color: #fadfff;
+}
+
+.ui-preview-item {
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 3px;
+}
+
+.ui-preview-light .ui-preview-item.selected {
+  background: #ccebeb;
+  border: 1.5px solid #303f42;
+}
+
+.ui-preview-dark .ui-preview-item.selected {
+  background: #588181;
+  border: 1.5px solid #dffaff;
+}
+
+/* ---------- Clock Display (Borderless) ---------- */
+.clock-card {
+  background: var(--key-bg);
+  border-radius: var(--radius-card);
+  padding: 14px 20px;
+  margin: 0 auto 18px;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.clock-time {
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Status Banners (Borderless) ---------- */
+.banner {
+  padding: 12px 16px;
+  border-radius: var(--radius-control);
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.banner:empty {
+  display: none !important;
+}
+
+.banner-info {
+  background: var(--surface-hi);
+  color: var(--text);
+}
+
+.banner-ok {
+  background: var(--success);
+  color: var(--success-text);
+  font-weight: 600;
+}
+
+.banner-warn {
+  background: var(--warn);
+  color: var(--warn-text);
+}
+
+.banner-error {
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* ---------- Download Progress (only shown during download) ---------- */
+.download-progress {
+  width: 100%;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  border: 0;
+  background: var(--surface-hi);
+  overflow: hidden;
+  display: block;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.download-progress::-webkit-progress-bar {
+  background: var(--surface-hi);
+  border-radius: var(--radius-pill);
+}
+
+.download-progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: var(--radius-pill);
+}
+
+.download-progress::-moz-progress-bar {
+  background: var(--accent);
+  border-radius: var(--radius-pill);
+}
+
+/* ---------- Summary & Transfer (Borderless) ---------- */
+.summary-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.summary-item {
+  background: var(--key-bg);
+  border-radius: var(--radius-control);
+  padding: 10px 14px;
+}
+
+.summary-item-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.summary-item-val {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.transfer-box {
+  background: var(--key-bg);
+  border-radius: var(--radius-card);
+  padding: 22px;
+  margin-bottom: 16px;
+}
+
+.transfer-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.eject-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+  text-align: left;
+}
+
+.eject-card {
+  background: var(--surface);
+  border: 2px solid transparent;
+  border-radius: var(--radius-control);
+  padding: 14px;
+}
+
+.eject-card.is-current-os {
+  background: var(--sel-bg);
+  border-color: var(--border-hi);
+}
+
+/* ---------- MeUI Modal Dialog ---------- */
+dialog.confirm-dialog {
+  max-width: 440px;
+  width: calc(100% - 32px);
+  border: 2px solid var(--border-hi);
+  border-radius: var(--radius-modal);
+  padding: 24px;
+  background: var(--modal-bg);
+  color: var(--text);
+  text-align: center;
+}
+
+dialog.confirm-dialog::backdrop {
+  background: rgba(20, 34, 36, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 680px) {
+  .sheet {
+    padding: 24px 18px 22px;
+    border-radius: 24px;
+  }
+  .sheet:has(#setupForm) {
+    block-size: clamp(500px, 78dvb, 640px);
+    padding: 22px 18px 20px;
+  }
+  .choice-grid.cols-2,
+  .choice-grid.cols-3,
+  .field-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn:active {
+    transform: none;
+  }
+}
+
+/* ---------- ConfigApp Switch (Checkboxes) ---------- */
+.toggle-inline input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 48px;
+  height: 30px;
+  flex-shrink: 0;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--surface-hi);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.toggle-inline input[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 12px;
+  background: var(--warn);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+}
+
+.toggle-inline input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  width: 16px;
+  height: 16px;
+  background-color: var(--text);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.toggle-inline input[type="checkbox"]:checked::before {
+  transform: translateX(18px);
+  background: var(--success);
+}
+
+.toggle-inline input[type="checkbox"]:checked::after {
+  transform: translateX(18px);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+@media (prefers-color-scheme: dark) {
+  .toggle-inline input[type="checkbox"]::after {
+    background-color: #ffffff;
+  }
+}
+
+/* ---------- ConfigApp Slider (Range Inputs) ---------- */
+input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(
+    to right,
+    var(--accent) 0%,
+    var(--accent) var(--range-pct, 50%),
+    var(--surface-hi) var(--range-pct, 50%),
+    var(--surface-hi) 100%
+  );
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -5px;
+  border-radius: 10px;
+  background: var(--success);
+  border: 1.5px solid var(--border-hi);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 14px;
+  border-radius: 7px;
+  background: var(--surface-hi);
+}
+
+input[type="range"]::-moz-range-progress {
+  height: 14px;
+  border-radius: 7px;
+  background: var(--accent);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 10px;
+  background: var(--success);
+  border: 1.5px solid var(--border-hi);
+}
+
+/* ---------- MeUI Floating Toast Popup ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 50;
+  max-width: min(520px, calc(100vw - 32px));
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 22px;
+  background: var(--modal-bg);
+  color: var(--text);
+  border: 2px solid var(--border-hi);
+  font-size: 0.92rem;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+}
+
+.toast.toast-ok {
+  background: var(--success);
+  color: var(--success-text);
+}
+
+.toast.toast-warn {
+  background: var(--warn);
+  color: var(--warn-text);
+}
+
+.toast.toast-error {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+/* ---------- Theme Gallery Grid Cards ---------- */
+#themeGalleryWrap {
+  inline-size: 100%;
+}
+
+.theme-gallery {
+  inline-size: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 680px) {
+  .theme-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.theme-card {
+  padding: 10px;
+  gap: 8px;
+}
+
+.theme-card-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  background: var(--surface-hi);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.theme-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- Startup Splash Screen ---------- */
+.splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  overflow: hidden;
+  transition: opacity 0.38s ease;
+}
+
+.splash-overlay.is-fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.splash-confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.splash-logo {
+  position: relative;
+  z-index: 1;
+  width: min(260px, 58vw);
+  height: auto;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.splash-logo.is-entering {
+  animation: splash-elastic-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.splash-logo.is-exiting {
+  animation: splash-zoom-out 0.48s cubic-bezier(0.55, 0, 0.75, 0.2) forwards;
+}
+
+@keyframes splash-elastic-in {
+  0% {
+    opacity: 0;
+    transform: translateY(115px) scale(0.25);
+  }
+  42% {
+    opacity: 1;
+    transform: translateY(-20px) scale(1.14);
+  }
+  64% {
+    opacity: 1;
+    transform: translateY(8px) scale(0.94);
+  }
+  82% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes splash-zoom-out {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(120px) scale(0.22);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-overlay {
+    display: none !important;
+  }
+}

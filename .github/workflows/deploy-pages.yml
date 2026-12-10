@@ -1,0 +1,64 @@
+name: Deploy GitHub Pages (with latest rockbox_sdcard.zip)
+
+on:
+  push:
+    branches: ["main"]
+  schedule:
+    # Refresh every 6 hours to pick up new stable releases automatically
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [nugget-release]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout site
+        uses: actions/checkout@v4
+
+      - name: Assemble site directory
+        run: |
+          mkdir -p _site
+          rsync -a --exclude='.git' --exclude='.github' --exclude='_site' ./ _site/
+          touch _site/.nojekyll
+
+      - name: Fetch latest stable rockbox_sdcard.zip & sha256sums.txt
+        run: |
+          mkdir -p _site/downloads
+          curl -fL --retry 3 \
+            "https://github.com/norocoral/nugget-y1/releases/latest/download/rockbox_sdcard.zip" \
+            -o _site/downloads/rockbox_sdcard.zip
+          curl -fL --retry 3 \
+            "https://github.com/norocoral/nugget-y1/releases/latest/download/sha256sums.txt" \
+            -o _site/downloads/sha256sums.txt
+
+      - name: Verify SHA-256 checksum
+        working-directory: _site/downloads
+        run: |
+          grep -E '[[:space:]]\*?rockbox_sdcard\.zip$' sha256sums.txt | sha256sum -c -
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

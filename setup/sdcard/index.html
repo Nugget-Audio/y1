@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en" data-title-key="setup.pageTitle">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set Up Your Innioasis Y1</title>
+  <link rel="icon" type="image/png" href="../../favi.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+  <link rel="stylesheet" href="../shared/setup.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="../shared/setup-app.js"></script>
+</head>
+<body>
+  <div class="splash-overlay" id="splashOverlay" aria-hidden="true">
+    <canvas class="splash-confetti" id="splashConfetti"></canvas>
+    <img class="splash-logo" id="splashLogo" src="../../logobr.png" alt="">
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner is-centered">
+      <a class="brand" href="../../">
+        <img class="brand-icon" src="../../favi.png" alt="">
+        <span data-i18n="brand.name">Innioasis Y1</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="sheet">
+      <div class="visually-hidden" id="srStepStatus" aria-live="polite"></div>
+      <ol class="step-dots" id="stepDots" aria-hidden="true"></ol>
+
+      <form id="setupForm" novalidate>
+        <!-- STEP 1: Language -->
+        <section class="step-panel" data-step="1">
+          <div class="step-icon-badge icon-lg" aria-hidden="true"><i data-lucide="globe"></i></div>
+          <h1 class="step-heading" tabindex="-1" data-i18n="s1.title">Choose Your Language</h1>
+          <p class="lead" data-i18n="s1.lead">Select the language you want to use on your Innioasis Y1.</p>
+
+          <fieldset class="card-fieldset">
+            <legend data-i18n="s1.legend">Language</legend>
+            <div class="choice-grid cols-2">
+              <label class="choice-card">
+                <span class="choice-card-top">
+                  <input type="radio" name="lang" value="0" checked>
+                  <span class="choice-title" data-i18n="s1.en.title">English</span>
+                </span>
+                <p class="choice-desc" data-i18n="s1.en.desc">Use English on your device.</p>
+              </label>
+
+              <label class="choice-card">
+                <span class="choice-card-top">
+                  <input type="radio" name="lang" value="1">
+                  <span class="choice-title" data-i18n="s1.ko.title">한국어</span>
+                </span>
+                <p class="choice-desc" data-i18n="s1.ko.desc">기기에서 한국어를 사용합니다.</p>
+              </label>
+            </div>
+          </fieldset>
+        </section>
+
+        <!-- STEP 2: Date & Time -->
+        <section class="step-panel" data-step="2" hidden>
+          <div class="step-icon-badge icon-lg" aria-hidden="true"><i data-lucide="clock"></i></div>
+          <h2 class="step-heading" tabindex="-1" data-i18n="s2.title">Date &amp; Time</h2>
+          <p class="lead" data-i18n="s2.lead">Set the clock on your Innioasis Y1.</p>
+
+          <div class="clock-card" aria-live="off">
+            <span class="note" data-i18n="s2.clockLabel">Device time</span>
+            <span class="clock-time" id="liveClockDisplay">--</span>
+          </div>
+
+          <fieldset class="card-fieldset">
+            <legend data-i18n="s2.mode.legend">Clock Setting</legend>
+            <div class="choice-grid cols-2">
+              <label class="choice-card">
+                <span class="choice-card-top">
+                  <input type="radio" name="time_mode" value="auto" checked>
+                  <span class="choice-title" data-i18n="s2.auto.title">Use current computer time</span>
+                  <span class="choice-badge" data-i18n="common.recommended">Recommended</span>
+                </span>
+                <p class="choice-desc" data-i18n="s2.auto.desc">Automatically match your computer's clock.</p>
+              </label>
+
+              <label class="choice-card">
+                <span class="choice-card-top">
+                  <input type="radio" name="time_mode" value="manual">
+                  <span class="choice-title" data-i18n="s2.manual.title">Set date &amp; time manually</span>
+                </span>
+                <p class="choice-desc" data-i18n="s2.manual.desc">Choose a custom date and time.</p>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-stack">
+            <div class="field" id="manualTimeWrap" hidden>
+              <label for="manualDatetime" data-i18n="s2.manualLabel">Date &amp; Time</label>
+              <input type="datetime-local" id="manualDatetime" name="manual_datetime" min="2023-01-01T00:00" max="2099-12-31T23:59">
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 3: Wi-Fi -->
+        <section class="step-panel" data-step="3" hidden>
+          <div class="step-icon-badge icon-lg" aria-hidden="true"><i data-lucide="wifi"></i></div>
+          <h2 class="step-heading" tabindex="-1" data-i18n="s3.title">Connect to Wi-Fi</h2>
+          <p class="lead" data-i18n="s3.lead">Enter a Wi-Fi network if you'd like to connect automatically, or skip this step.</p>
+
+          <div class="form-stack">
+            <div class="field">
+              <label for="wifiSsid" data-i18n="s3.ssidLabel">Network Name</label>
+              <input type="text" id="wifiSsid" name="wifi_ssid" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" data-i18n-placeholder="s3.ssidPlaceholder" placeholder="Wi-Fi name">
+            </div>
+
+            <div class="field">
+              <label for="wifiPassword" data-i18n="s3.passLabel">Password</label>
+              <div class="input-row">
+                <input type="password" id="wifiPassword" name="wifi_password" autocomplete="new-password" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" data-i18n-placeholder="s3.passPlaceholder" placeholder="Leave blank for an open network">
+                <button type="button" class="btn btn-secondary btn-icon" id="toggleWifiPass" aria-pressed="false" data-i18n-aria="s3.showPass" aria-label="Show password">
+                  <i data-lucide="eye" id="wifiEyeIcon"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 4: Appearance -->
+        <section class="step-panel" data-step="4" hidden>
+          <div class="step-icon-badge icon-lg" aria-hidden="true"><i data-lucide="sun-moon"></i></div>
+          <h2 class="step-heading" tabindex="-1" data-i18n="s7.title">Appearance</h2>
+          <p class="lead" data-i18n="s7.lead">Choose a Light or Dark look for Settings and MeUI.</p>
+
+          <fieldset class="card-fieldset">
+            <legend data-i18n="s7.legend">Theme</legend>
+            <div class="choice-grid cols-2">
+              <label class="choice-card">
+                <span class="choice-card-top">
+                  <input type="radio" name="dark_mode" value="0" checked>
+                  <i data-lucide="sun"></i>
+                  <span class="choice-title" data-i18n="s7.light.title">Light</span>
+                </span>
+                <p class="choice-desc" data-i18n="s7.light.desc">Bright and clear for daytime viewing.</p>
+                <div class="ui-preview-box ui-preview-light" aria-hidden="true">
+                  <div class="ui-preview-bar"><span class="ui-preview-pill">Settings</span><span>12:00</span></div>
+                  <div class="ui-preview-item selected">Display</div>
+                  <div class="ui-preview-item">Power</div>
+                  <div class="ui-preview-item">Clickwheel</div>
+                </div>
+              </label>
+
+              <label class="choice-card">
+                <span class="choice-card-top">
+                  <input type="radio" name="dark_mode" value="1">
+                  <i data-lucide="moon"></i>
+                  <span class="choice-title" data-i18n="s7.dark.title">Dark</span>
+                </span>
+                <p class="choice-desc" data-i18n="s7.dark.desc">Easy on the eyes in low light.</p>
+                <div class="ui-preview-box ui-preview-dark" aria-hidden="true">
+                  <div class="ui-preview-bar"><span class="ui-preview-pill">Settings</span><span>12:00</span></div>
+                  <div class="ui-preview-item selected">Display</div>
+                  <div class="ui-preview-item">Power</div>
+                  <div class="ui-preview-item">Clickwheel</div>
+                </div>
+              </label>
+            </div>
+          </fieldset>
+        </section>
+
+        <!-- STEP 5: Optimize Your Device -->
+        <section class="step-panel" data-step="5" hidden>
+          <div class="step-icon-badge icon-lg" aria-hidden="true"><i data-lucide="cpu"></i></div>
+          <h2 class="step-heading" tabindex="-1" data-i18n="s4.title">Optimize Your Device</h2>
+          <p class="lead" data-i18n="s4.lead">Choose how you'd like your Y1 to balance battery life and speed.</p>
+
+          <fieldset class="card-fieldset">
+            <legend data-i18n="s4.preset.legend">Performance Profile</legend>
+            <div class="choice-grid cols-3">
+              <label class="choice-card">
+                <span class="choice-card-top">
+                  <input type="radio" name="optimize" value="battery" checked>
+                  <i data-lucide="battery-charging"></i>
+                  <span class="choice-title" data-i18n="s4.battery.title">Battery Saver</span>
+                  <span class="choice-badge" data-i18n="common.recommended">Recommended</span>
+                </span>
+                <p class="choice-desc" data-i18n="s4.battery.desc">Maximum battery life with power-saving display and processor settings.</p>
+              </label>
+
+              <label class="choice-card">
+                <span class="choice-card-top">
+                  <input type="radio" name="optimize" value="balanced">
+                  <i data-lucide="sliders-horizontal"></i>
+                  <span class="choice-title" data-i18n="s4.balanced.title">Balanced</span>
+                </span>
+                <p class="choice-desc" data-i18n="s4.balanced.desc">Great everyday battery life and smooth performance.</p>
+              </label>
+
+              <label class="choice-card">
+                <span class="choice-card-top">
+                  <input type="radio" name="optimize" value="performance">
+                  <i data-lucide="zap"></i>
+                  <span class="choice-title" data-i18n="s4.perf.title">Performance</span>
+                </span>
+                <p class="choice-desc" data-i18n="s4.perf.desc">Fastest response with full processor speed.</p>
+              </label>
+            </div>
+          </fieldset>
+
+          <details class="panel-details">
+            <summary data-i18n="s4.advSummary">Advanced</summary>
+            <div class="details-body">
+              <div class="field" style="align-items:center;">
+                <label class="toggle-inline">
+                  <input type="checkbox" id="advOverridesEnabled" name="adv_overrides">
+                  <span data-i18n="s4.advEnable">Use custom settings</span>
+                </label>
+              </div>
+
+              <div class="field-grid-2">
+                <div class="field">
+                  <label for="cpuMode" data-i18n="s4.cpuMode">Processor Mode</label>
+                  <select id="cpuMode" name="cpu_mode">
+                    <option value="0" selected data-i18n="s4.cpu0">Power Save</option>
+                    <option value="1" data-i18n="s4.cpu1">Dynamic</option>
+                    <option value="2" data-i18n="s4.cpu2">Performance</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="dualCore" data-i18n="s4.dualCore">Processor Cores</label>
+                  <select id="dualCore" name="dual_core">
+                    <option value="0" selected data-i18n="s4.dc0">Single Core</option>
+                    <option value="1" data-i18n="s4.dc1">Auto</option>
+                    <option value="2" data-i18n="s4.dc2">Dual Core</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="ecoMode" data-i18n="s4.ecoMode">Display Eco Mode</label>
+                  <select id="ecoMode" name="eco_mode">
+                    <option value="0" data-i18n="s4.eco0">Off</option>
+                    <option value="1" data-i18n="s4.eco1">Auto</option>
+                    <option value="2" selected data-i18n="s4.eco2">On</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="screenOffClamp" data-i18n="s4.clamp">Limit speed when screen is off</label>
+                  <select id="screenOffClamp" name="screen_off_clamp">
+                    <option value="1" selected data-i18n="common.enabled">On</option>
+                    <option value="0" data-i18n="common.disabled">Off</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="brightnessPct" data-i18n="s4.brightness">Brightness</label>
+                <div class="range-row">
+                  <input type="range" id="brightnessPct" name="brightness_pct" min="5" max="100" step="1" value="50">
+                  <output class="range-value" id="brightnessOut" for="brightnessPct">50%</output>
+                </div>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- STEP 6: Boot Screen Image -->
+        <section class="step-panel" data-step="6" hidden>
+          <div class="step-icon-badge icon-lg" aria-hidden="true"><i data-lucide="image"></i></div>
+          <h2 class="step-heading" tabindex="-1" data-i18n="s5.title">Boot Screen Image</h2>
+          <p class="lead" data-i18n="s5.lead">Choose an optional image to display when your Y1 turns on.</p>
+
+          <div class="media-column">
+            <canvas class="device-canvas" id="bootPreviewCanvas" width="480" height="360"></canvas>
+
+            <div class="dropzone" id="bootDropzone">
+              <i data-lucide="upload"></i>
+              <strong data-i18n="s5.dropTitle">Choose an image or drag it here</strong>
+              <span class="note" data-i18n="s5.dropHint">PNG, JPG, or WebP</span>
+              <input type="file" id="bootFileInput" accept="image/png,image/jpeg,image/webp">
+            </div>
+
+            <button type="button" class="btn btn-secondary btn-sm" id="bootClearBtn" hidden>
+              <i data-lucide="trash-2"></i>
+              <span data-i18n="common.clear">Remove</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- STEP 7: Wallpaper -->
+        <section class="step-panel" data-step="7" hidden>
+          <div class="step-icon-badge icon-lg" aria-hidden="true"><i data-lucide="wallpaper"></i></div>
+          <h2 class="step-heading" tabindex="-1" data-i18n="s6.title">Wallpaper</h2>
+          <p class="lead" data-i18n="s6.lead">Choose an optional background wallpaper for Settings and MeUI.</p>
+
+          <div class="media-column">
+            <canvas class="device-canvas" id="wallPreviewCanvas" width="480" height="360"></canvas>
+
+            <div class="dropzone" id="wallDropzone">
+              <i data-lucide="upload"></i>
+              <strong data-i18n="s6.dropTitle">Choose an image or drag it here</strong>
+              <span class="note" data-i18n="s6.dropHint">PNG, JPG, or WebP</span>
+              <input type="file" id="wallFileInput" accept="image/png,image/jpeg,image/webp">
+            </div>
+
+            <button type="button" class="btn btn-secondary btn-sm" id="wallClearBtn" hidden>
+              <i data-lucide="trash-2"></i>
+              <span data-i18n="common.clear">Remove</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- STEP 8: USB Mode -->
+        <section class="step-panel" data-step="8" hidden>
+          <div class="step-icon-badge icon-lg" aria-hidden="true"><i data-lucide="usb"></i></div>
+          <h2 class="step-heading" tabindex="-1" data-i18n="s8.title">USB Mode</h2>
+          <p class="lead" data-i18n="s8.lead">Choose how your Y1 connects to your computer.</p>
+
+          <fieldset class="card-fieldset">
+            <legend data-i18n="s8.legend">USB Connection</legend>
+            <div class="choice-grid cols-2">
+              <label class="choice-card">
+                <span class="choice-card-top">
+                  <input type="radio" name="ipod_mode" value="0" checked>
+                  <i data-lucide="hard-drive"></i>
+                  <span class="choice-title" data-i18n="s8.off.title">Standard USB Drive</span>
+                </span>
+                <p class="choice-desc" data-i18n="s8.off.desc">Drag and drop music files directly like a normal USB drive.</p>
+              </label>
+
+              <label class="choice-card">
+                <span class="choice-card-top">
+                  <input type="radio" name="ipod_mode" value="1">
+                  <i data-lucide="music"></i>
+                  <span class="choice-title" data-i18n="s8.on.title">iPod USB Mode</span>
+                </span>
+                <p class="choice-desc" data-i18n="s8.on.desc">Sync with Apple Music, Finder, or iTunes.</p>
+              </label>
+            </div>
+          </fieldset>
+        </section>
+
+        <!-- STEP 9: Clickwheel -->
+        <section class="step-panel" data-step="9" hidden>
+          <div class="step-icon-badge icon-lg" aria-hidden="true"><i data-lucide="disc"></i></div>
+          <h2 class="step-heading" tabindex="-1" data-i18n="s9.title">Clickwheel</h2>
+          <p class="lead" data-i18n="s9.lead">Choose how the clickwheel feels when scrolling.</p>
+
+          <fieldset class="card-fieldset">
+            <legend data-i18n="s9.legend">Clickwheel Feel</legend>
+            <div class="choice-grid cols-2">
+              <label class="choice-card">
+                <span class="choice-card-top">
+                  <input type="radio" name="smooth_wheel" value="0">
+                  <span class="choice-title" data-i18n="s9.off.title">Standard</span>
+                </span>
+                <p class="choice-desc" data-i18n="s9.off.desc">Classic clickwheel scrolling.</p>
+              </label>
+
+              <label class="choice-card">
+                <span class="choice-card-top">
+                  <input type="radio" name="smooth_wheel" value="1" checked>
+                  <span class="choice-title" data-i18n="s9.on.title">Smooth</span>
+                  <span class="choice-badge" data-i18n="common.recommended">Recommended</span>
+                </span>
+                <p class="choice-desc" data-i18n="s9.on.desc">Smoother, finer scrolling through lists and menus.</p>
+              </label>
+            </div>
+          </fieldset>
+        </section>
+
+        <!-- STEP 10: Rockbox Theme -->
+        <section class="step-panel" data-step="10" hidden>
+          <div class="step-icon-badge icon-lg" aria-hidden="true"><i data-lucide="palette"></i></div>
+          <h2 class="step-heading" tabindex="-1" data-i18n="s10.title">Rockbox Theme</h2>
+          <p class="lead" data-i18n="s10.lead">Pick a built-in theme or upload your own .zip file. Using a theme automatically sets the display to Classic 240p.</p>
+
+          <fieldset class="card-fieldset" id="themeGalleryWrap" hidden>
+            <legend data-i18n="s10.galleryLegend">Included Themes</legend>
+            <div class="theme-gallery" id="themeGallery"></div>
+          </fieldset>
+
+          <div class="media-column">
+            <div class="dropzone" id="themeDropzone">
+              <i data-lucide="upload"></i>
+              <strong data-i18n="s10.dropTitle">Upload a theme .zip file or drag it here</strong>
+              <span class="note" data-i18n="s10.dropHint">Optional</span>
+              <input type="file" id="themeFileInput" accept=".zip,application/zip">
+            </div>
+
+            <div class="field" id="themeAutoApplyWrap" hidden style="align-items:center;">
+              <label class="toggle-inline">
+                <input type="checkbox" id="themeAutoApply" checked>
+                <span data-i18n="s10.autoApply">Activate this theme automatically on first boot</span>
+              </label>
+            </div>
+
+            <button type="button" class="btn btn-secondary btn-sm" id="themeClearBtn" hidden>
+              <i data-lucide="trash-2"></i>
+              <span data-i18n="common.clear">Remove</span>
+            </button>
+
+            <p style="margin-top:4px;">
+              <a href="https://themes.rockbox.org/index.php?target=ipod6g" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;">
+                <span data-i18n="s10.browseLink">Browse more themes on themes.rockbox.org</span>
+                <i data-lucide="external-link"></i>
+              </a>
+            </p>
+          </div>
+        </section>
+
+        <!-- STEP 11: Rockbox Preferences -->
+        <section class="step-panel" data-step="11" hidden>
+          <div class="step-icon-badge icon-lg" aria-hidden="true"><i data-lucide="sliders"></i></div>
+          <h2 class="step-heading" tabindex="-1" data-i18n="s11.title">Rockbox Preferences</h2>
+          <p class="lead" data-i18n="s11.lead">Adjust a few helpful Rockbox defaults, or skip to keep everything standard.</p>
+
+          <div class="field" style="align-items:center;">
+            <label class="toggle-inline">
+              <input type="checkbox" id="rbPrefsEnabled" name="rb_prefs_enabled">
+              <span data-i18n="s11.enableToggle">Apply custom Rockbox preferences</span>
+            </label>
+          </div>
+
+          <div id="rbPrefsFields" hidden>
+            <div class="field-grid-2">
+              <div class="field">
+                <label for="rbBacklight" data-i18n="s11.backlight">Backlight Timeout</label>
+                <select id="rbBacklight">
+                  <option value="off" data-i18n="s11.bl.off">Off</option>
+                  <option value="5">5s</option>
+                  <option value="10">10s</option>
+                  <option value="15" selected>15s</option>
+                  <option value="30">30s</option>
+                  <option value="60">60s</option>
+                  <option value="on" data-i18n="s11.bl.always">Always On</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="rbTimeFormat" data-i18n="s11.timeFormat">Clock Format</label>
+                <select id="rbTimeFormat">
+                  <option value="12hour" selected data-i18n="s11.tf.12">12-Hour</option>
+                  <option value="24hour" data-i18n="s11.tf.24">24-Hour</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="rbStatusbar" data-i18n="s11.statusbar">Status Bar</label>
+                <select id="rbStatusbar">
+                  <option value="top" selected data-i18n="s11.sb.top">Top</option>
+                  <option value="bottom" data-i18n="s11.sb.bottom">Bottom</option>
+                  <option value="off" data-i18n="s11.sb.off">Off</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="rbKeyclick" data-i18n="s11.keyclick">Keyclick Sound</label>
+                <select id="rbKeyclick">
+                  <option value="off" selected data-i18n="s11.kc.off">Off</option>
+                  <option value="weak" data-i18n="s11.kc.weak">Soft</option>
+                  <option value="moderate" data-i18n="s11.kc.moderate">Medium</option>
+                  <option value="strong" data-i18n="s11.kc.strong">Loud</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="rbDynColors" data-i18n="s11.dynColors">Dynamic Colors</label>
+                <select id="rbDynColors">
+                  <option value="on" selected data-i18n="common.enabled">On</option>
+                  <option value="off" data-i18n="common.disabled">Off</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="rbResolution" data-i18n="s11.resolution">Screen Resolution</label>
+                <select id="rbResolution">
+                  <option value="normal" selected data-i18n="s11.res.normal">Normal (480×360)</option>
+                  <option value="classic" data-i18n="s11.res.classic">Classic (240p for iPod themes)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field" style="max-width:480px;margin:0 auto 16px;">
+              <label for="rbVolLimit" data-i18n="s11.volLimit">Volume Limit (dB)</label>
+              <div class="range-row">
+                <input type="range" id="rbVolLimit" min="-20" max="0" step="1" value="0">
+                <output class="range-value" id="rbVolLimitOut" for="rbVolLimit">0 dB</output>
+              </div>
+            </div>
+
+            <details class="panel-details">
+              <summary data-i18n="s11.rawSummary">Advanced (.cfg file or custom lines)</summary>
+              <div class="details-body">
+                <div class="field">
+                  <label for="rbRawUpload" class="btn btn-secondary btn-sm" style="width:fit-content;">
+                    <i data-lucide="file-up"></i>
+                    <span data-i18n="s11.rawUpload">Choose a .cfg file</span>
+                  </label>
+                  <input type="file" id="rbRawUpload" accept=".cfg,.txt" class="visually-hidden">
+                </div>
+                <div class="field">
+                  <label for="rbRawCfg" data-i18n="s11.rawLabel">Custom settings</label>
+                  <textarea id="rbRawCfg" spellcheck="false" data-i18n-placeholder="s11.rawPlaceholder" placeholder="backlight timeout: 15&#10;statusbar: top"></textarea>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- STEP 12: Default Boot -->
+        <section class="step-panel" data-step="12" hidden>
+          <div class="step-icon-badge icon-lg" aria-hidden="true"><i data-lucide="play"></i></div>
+          <h2 class="step-heading" tabindex="-1" data-i18n="s12.title">Default Screen</h2>
+          <p class="lead" data-i18n="s12.lead">Choose what opens automatically when you turn on your Y1.</p>
+
+          <fieldset class="card-fieldset">
+            <legend data-i18n="s12.legend">Start Into</legend>
+            <div class="choice-grid cols-3">
+              <label class="choice-card">
+                <span class="choice-card-top">
+                  <input type="radio" name="default_boot" value="configapp" checked>
+                  <i data-lucide="settings"></i>
+                  <span class="choice-title" data-i18n="s12.configapp.title">Settings</span>
+                  <span class="choice-badge" data-i18n="common.recommended">Recommended</span>
+                </span>
+                <p class="choice-desc" data-i18n="s12.configapp.desc">Open directly to system settings.</p>
+              </label>
+
+              <label class="choice-card">
+                <span class="choice-card-top">
+                  <input type="radio" name="default_boot" value="meui">
+                  <i data-lucide="sparkles"></i>
+                  <span class="choice-title" data-i18n="s12.meui.title">MeUI</span>
+                </span>
+                <p class="choice-desc" data-i18n="s12.meui.desc">Modern iPod-style interface.</p>
+              </label>
+
+              <label class="choice-card">
+                <span class="choice-card-top">
+                  <input type="radio" name="default_boot" value="rockbox">
+                  <i data-lucide="play"></i>
+                  <span class="choice-title" data-i18n="s12.rockbox.title">Rockbox</span>
+                </span>
+                <p class="choice-desc" data-i18n="s12.rockbox.desc">Full-featured music player with themes and equalizer.</p>
+              </label>
+            </div>
+          </fieldset>
+        </section>
+
+        <!-- STEP 13: Finish & Install -->
+        <section class="step-panel" data-step="13" hidden>
+          <div class="step-icon-badge icon-lg" aria-hidden="true"><i data-lucide="check"></i></div>
+          <h2 class="step-heading" tabindex="-1" data-i18n="rev.title">Ready to Install</h2>
+          <p class="lead" data-i18n="rev.lead">Review your choices below, then install to your Innioasis Y1.</p>
+
+          <div class="summary-list" id="reviewSummary"></div>
+
+          <div class="transfer-box">
+            <p class="note" id="fsaCapabilityNote" style="margin-bottom:10px;"></p>
+
+            <div id="fetchErrorBox" class="banner banner-warn" hidden>
+              <span id="fetchErrorText"></span>
+              <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; width:100%; margin-top:6px;">
+                <a id="releaseDownloadLink" href="https://github.com/norocoral/nugget-y1/releases/latest/download/rockbox_sdcard.zip" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
+                  <i data-lucide="download"></i>
+                  <span data-i18n="rev.downloadReleaseBtn">Download rockbox_sdcard.zip</span>
+                </a>
+                <label for="localSdcardInput" class="btn btn-primary btn-sm">
+                  <i data-lucide="folder-open"></i>
+                  <span data-i18n="rev.sourceLocalBtn">Select local rockbox_sdcard.zip</span>
+                </label>
+                <input type="file" id="localSdcardInput" accept=".zip,application/zip" class="visually-hidden">
+              </div>
+            </div>
+
+            <div class="transfer-actions">
+              <button type="button" class="btn btn-primary" id="writeDirectBtn">
+                <i data-lucide="hard-drive-download"></i>
+                <span data-i18n="rev.writeDirectBtn">Install to Innioasis Y1</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="downloadZipBtn">
+                <i data-lucide="download"></i>
+                <span data-i18n="rev.downloadBtn">Download Setup File</span>
+              </button>
+            </div>
+
+            <div id="transferProgressWrap" hidden style="margin-top:16px;">
+              <progress class="download-progress" id="transferProgress" max="100" value="0"></progress>
+            </div>
+
+            <div id="transferStatus" class="banner banner-info" role="status" aria-live="polite" hidden style="margin-top:14px;"></div>
+          </div>
+
+          <div id="ejectSection" class="transfer-box" hidden>
+            <h3 data-i18n="eject.title">Safely Eject Your Innioasis Y1</h3>
+            <p class="note" data-i18n="eject.lead">Once ejected and unplugged, your Y1 will automatically finish setup and restart.</p>
+            <div class="eject-grid">
+              <article class="eject-card" data-os="windows">
+                <h4 data-i18n="eject.win.title">Windows</h4>
+                <p class="note" data-i18n="eject.win.body">Click the Safely Remove Hardware icon in the taskbar, select your Y1, and unplug once it says Safe to Remove.</p>
+              </article>
+              <article class="eject-card" data-os="macos">
+                <h4 data-i18n="eject.mac.title">macOS</h4>
+                <p class="note" data-i18n="eject.mac.body">In Finder, click the Eject button next to your Y1 in the sidebar before unplugging.</p>
+              </article>
+              <article class="eject-card" data-os="linux">
+                <h4 data-i18n="eject.linux.title">Linux</h4>
+                <p class="note" data-i18n="eject.linux.body">Click Eject in your file manager before unplugging the USB cable.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step Navigation -->
+        <div class="step-nav">
+          <div>
+            <button type="button" class="btn btn-secondary btn-icon" id="prevStepBtn" data-i18n-aria="common.back" aria-label="Back">
+              <i data-lucide="arrow-left"></i>
+            </button>
+          </div>
+          <div class="step-nav-center">
+            <button type="button" class="btn btn-primary" id="nextStepBtn">
+              <span id="nextStepLabel" data-i18n="common.next">Continue</span>
+              <i data-lucide="arrow-right"></i>
+            </button>
+          </div>
+          <div aria-hidden="true"></div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <dialog class="confirm-dialog" id="driveWarnDialog" aria-labelledby="driveWarnTitle">
+    <h3 id="driveWarnTitle" data-i18n="dlg.title">Check Your Drive</h3>
+    <p id="driveWarnFolder" class="note" hidden style="margin-bottom:8px;"></p>
+    <p data-i18n="dlg.body">This doesn't look like your Innioasis Y1 drive. Are you sure you selected the Y1?</p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-secondary btn-sm" id="driveWarnCancel" data-i18n="common.cancel">Cancel</button>
+      <button type="button" class="btn btn-primary btn-sm" id="driveWarnConfirm" data-i18n="dlg.confirm">Yes, Continue</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
