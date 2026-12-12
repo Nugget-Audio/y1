@@ -2,8 +2,13 @@
 <html lang="en" data-title-key="upd.pageTitle">
 <head>
   <meta charset="utf-8">
+  <script>
+    if (!location.pathname.endsWith("/") && !location.pathname.endsWith(".html")) {
+      location.replace(location.pathname + "/" + location.search + location.hash);
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Update Your Innioasis Y1</title>
+  <title>Update Nugget for Y1</title>
   <link rel="icon" type="image/png" href="../../favi.png">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
@@ -16,7 +21,7 @@
     <div class="topbar-inner">
       <a class="brand" href="../../">
         <img class="brand-icon" src="../../favi.png" alt="">
-        <span data-i18n="brand.name">Innioasis Y1</span>
+        <span data-i18n="brand.name">Nugget for Y1</span>
       </a>
       <button type="button" class="lang-btn" id="langBtn">
         <i data-lucide="globe"></i>
@@ -28,7 +33,7 @@
   <main class="page">
     <section class="sheet">
       <div class="step-icon-badge icon-lg" aria-hidden="true"><i data-lucide="refresh-cw"></i></div>
-      <h1 data-i18n="upd.title">Update Your Innioasis Y1</h1>
+      <h1 data-i18n="upd.title">Update Nugget for Y1</h1>
       <p class="lead" data-i18n="upd.lead">Install the latest system files to match your updated firmware. Your music, themes, and settings will stay intact.</p>
 
       <div class="field" style="align-items:center;">
@@ -59,7 +64,7 @@
         <div class="transfer-actions">
           <button type="button" class="btn btn-primary" id="writeDirectBtn">
             <i data-lucide="hard-drive-download"></i>
-            <span data-i18n="upd.writeDirectBtn">Update Innioasis Y1</span>
+            <span data-i18n="upd.writeDirectBtn">Update Nugget for Y1</span>
           </button>
           <button type="button" class="btn btn-secondary" id="downloadZipBtn">
             <i data-lucide="download"></i>
@@ -75,7 +80,7 @@
       </div>
 
       <div id="ejectSection" class="transfer-box" hidden>
-        <h3 data-i18n="eject.title">Safely Eject Your Innioasis Y1</h3>
+        <h3 data-i18n="eject.title">Safely Eject Your Nugget for Y1</h3>
         <p class="note" data-i18n="eject.lead">Once ejected and unplugged, your Y1 will automatically finish setup and restart.</p>
         <div class="eject-grid">
           <article class="eject-card" data-os="windows">
@@ -105,7 +110,7 @@
   <dialog class="confirm-dialog" id="driveWarnDialog" aria-labelledby="driveWarnTitle">
     <h3 id="driveWarnTitle" data-i18n="dlg.title">Check Your Drive</h3>
     <p id="driveWarnFolder" class="note" hidden style="margin-bottom:8px;"></p>
-    <p data-i18n="dlg.body">This doesn't look like your Innioasis Y1 drive. Are you sure you selected the Y1?</p>
+    <p data-i18n="dlg.body">This doesn't look like your Nugget for Y1 drive. Are you sure you selected the Y1?</p>
     <div class="dialog-actions">
       <button type="button" class="btn btn-secondary btn-sm" id="driveWarnCancel" data-i18n="common.cancel">Cancel</button>
       <button type="button" class="btn btn-primary btn-sm" id="driveWarnConfirm" data-i18n="dlg.confirm">Yes, Continue</button>

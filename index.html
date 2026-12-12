@@ -3,195 +3,307 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nugget for Y1: Yummy and stable CFW</title>
+  <title>Nugget for Y1</title>
   <link rel="icon" type="image/png" href="favi.png">
-  <meta name="description" content="Custom firmware for the Innioasis Y1. 2.5x battery life. Rockbox and Linux. Easy to Install.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <script src="i18n.js" defer></script>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Custom firmware for the Innioasis Y1. HD Bluetooth audio, long battery life, auto USB mounting, and Rockbox.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
   <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script type="module" src="landing-3d.js"></script>
 </head>
 <body>
-
   <div class="page">
+    <!-- Top MeUI Navigation Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#top">
+          <img class="brand-icon" src="favi.png" alt="">
+          <span>Nugget for Y1</span>
+        </a>
 
-    <!--HEADER-->
-    <header class="header">
-      <div class="header-container">
-        <a class="logo" href="#top"><img class="hero-logo" src="favi.png"></a>
-        <nav>
-          <a href="#features">Why pick me?</a>
-          <a href="#install">Install</a>
-          <button type="button" class="lang-btn" id="langBtn">한국어</button>
+        <nav class="nav-pills" id="navMenu" aria-label="Primary">
+          <a class="nav-pill is-active" href="./"><i data-lucide="house"></i><span data-i18n="nav.home">Home</span></a>
+          <a class="nav-pill" href="guide/"><i data-lucide="book"></i><span data-i18n="nav.guide">Guide</span></a>
+          <a class="nav-pill" href="setup/sdcard/"><i data-lucide="arrow-down-to-line"></i><span data-i18n="nav.install">Install</span></a>
+          <a class="nav-pill" href="https://github.com/norocoral/nugget-y1#readme" target="_blank" rel="noopener"><i data-lucide="info"></i><span data-i18n="nav.about">About</span></a>
+          <a class="nav-pill" href="https://github.com/norocoral/nugget-y1/issues" target="_blank" rel="noopener"><i data-lucide="circle-question-mark"></i><span data-i18n="nav.help">Help</span></a>
+          <a class="nav-pill" href="https://github.com/norocoral/nugget-y1" target="_blank" rel="noopener"><i data-lucide="terminal"></i><span data-i18n="nav.developer">Developer</span></a>
         </nav>
+
+        <div class="topbar-right">
+          <button type="button" class="lang-btn" id="langBtn"><i data-lucide="globe"></i><span>한국어</span></button>
+          <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
       </div>
     </header>
 
-    <main id="top">
+    <!-- Right-side MeUI Scroll Rail -->
+    <aside class="scroll-rail" aria-hidden="true">
+      <a class="rail-dot is-active" href="#heroStage" data-rail="heroStage"><span class="rail-thumb"></span></a>
+      <a class="rail-dot" href="#statement" data-rail="statement"><span class="rail-thumb"></span></a>
+      <a class="rail-dot" href="#features" data-rail="features"><span class="rail-thumb"></span></a>
+      <a class="rail-dot" href="#highlights" data-rail="highlights"><span class="rail-thumb"></span></a>
+      <a class="rail-dot" href="#install" data-rail="install"><span class="rail-thumb"></span></a>
+      <a class="rail-dot" href="#about" data-rail="about"><span class="rail-thumb"></span></a>
+    </aside>
 
-      <!--HERO-->
-      <section class="window hero">
-        <div class="titlebar"><span>nugget_for_y1</span><span class="titlebar-buttons"><span>🗕</span><span>🗖</span><span>🗙</span></span></div>
-        <div class="hero-body">
-          <img class="hero-img" src="1.png" alt="The Innioasis Y1 running Rockbox">
-          <div class="hero-text">
-            <h1>The most stable CFW for your Innioasis Y1: Nugget for Y1</h1>
-            <p class="lead">Nugget for Y1 makes your Innioasis Y1 last longer, be faster and easier to use with Rockbox. Based on Linux, running Rockbox, it's stable and open.</p>
-            <p>
-              <a class="btn" href="#install">Install today</a>
-              <a class="btn btn-alt" href="https://github.com/norocoral/nugget-y1">GitHub</a>
-            </p>
-          </div>
+    <!-- Slide 1 -> Slide 2: Interactive 3D Hero -->
+    <section class="hero-stage" id="heroStage">
+      <div class="hero-sticky" id="top">
+        <h1 class="hero-heading" id="heroHeading">
+          <span class="hero-title-layer layer-1" id="heroTitle1" data-i18n-html="hero.title1">Welcome to your<br>Innioasis Y1</span>
+          <span class="hero-title-layer layer-2" id="heroTitle2" data-i18n-html="hero.title2" aria-hidden="true">Welcome to your<br>Innioasis Y1 with Nugget</span>
+        </h1>
+
+        <div class="hero-canvas-wrap">
+          <canvas id="y1Canvas" aria-label="Interactive 3D Innioasis Y1"></canvas>
         </div>
-      </section>
 
-      <div class="scroll-toast" id="scrollToast">
-        <img src="down.png" style="width: 30px; height: 30px; flex: 1;"><span>Scroll down</span>
+        <a class="hero-cta" id="heroCta" href="#hero-slide-2" data-mode="scroll">
+          <span id="heroCtaLabel">Scroll</span>
+          <i data-lucide="arrow-right" class="cta-arrow"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- Slide 3: Statement -->
+    <section class="section section-statement" id="statement">
+      <h2 data-i18n="statement.title">Fix all the pain points of Innioasis</h2>
+    </section>
+
+    <!-- Slide 4: 3-Column Feature Cards -->
+    <section class="section" id="features">
+      <div class="feature-grid">
+        <article class="feature-card">
+          <img class="feature-icon-img" src="Icns/2139.png" alt="">
+          <h3 data-i18n="feat.bt.title">Use any device, HD audio</h3>
+          <p data-i18n="feat.bt.desc">Nugget fixes the Bluetooth of the device, allowing any Bluetooth to work seamlessly, with high quality audio (256kbps AAC).</p>
+          <div class="feature-visual">
+            <img src="assets/bluetooth-prerender.png" alt="Innioasis Y1 with wireless earbuds" loading="lazy">
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <img class="feature-icon-img" src="Icns/2141.png" alt="">
+          <h3 data-i18n="feat.bat.title">Long lasting battery</h3>
+          <p data-i18n="feat.bat.desc">Nugget optimizes the device for listening. Useless features like Wi-Fi are disabled by default. The system is optimized for battery first, leading to long battery life.</p>
+          <div class="feature-visual">
+            <div class="battery-stat">
+              <strong data-i18n="feat.bat.stat">20–30hrs on a single charge</strong>
+              <span data-i18n="feat.bat.sub">Wired earphones</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <img class="feature-icon-img" src="Icns/2137.png" alt="">
+          <h3 data-i18n="feat.usb.title">Auto USB mounting</h3>
+          <p data-i18n="feat.usb.desc">When you connect to a PC, Nugget will automatically mount the SD card without prompts. You can enable iPod mode to allow syncing via iTunes.</p>
+          <div class="feature-visual">
+            <div class="usb-badge-row">
+              <span class="usb-pill"><i data-lucide="hard-drive"></i> <span data-i18n="feat.usb.mount">Auto Mount</span></span>
+              <span class="usb-pill"><i data-lucide="music"></i> <span data-i18n="feat.usb.ipod">iPod / iTunes Mode</span></span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- More Highlights & Battery Comparison -->
+    <section class="section" id="highlights">
+      <div class="feature-grid" style="margin-bottom:24px;">
+        <article class="feature-card">
+          <img class="feature-icon-img" src="Icns/2132.png" alt="">
+          <h3 data-i18n="more.boot.title">Straight into your music</h3>
+          <p data-i18n="more.boot.desc">Boots in under 10 seconds with no Android OS running behind your music. Power off or reboot right from the menu.</p>
+        </article>
+
+        <article class="feature-card">
+          <img class="feature-icon-img" src="Icns/2134.png" alt="">
+          <h3 data-i18n="more.themes.title">iPod Classic themes</h3>
+          <p data-i18n="more.themes.desc">Natively supports iPod 240p Rockbox themes with Classic screen mode, custom fonts, and dynamic colors.</p>
+        </article>
+
+        <article class="feature-card">
+          <img class="feature-icon-img" src="Icns/2136.png" alt="">
+          <h3 data-i18n="more.audio.title">Full-strength audio</h3>
+          <p data-i18n="more.audio.desc">The headphone amp runs at full stock loudness with lossless FLAC, ALAC, AAC, and parametric EQ.</p>
+        </article>
       </div>
 
-      <section class="window battery">
-        <div class="titlebar"><span>battery_life</span><span class="titlebar-buttons"><span>🗕</span><span>🗖</span><span>🗙</span></span></div>
-        <div class="window-body">
-          <h2>2.5x the battery life</h2>
-          <p class="lead">It's really the same device??</p>
-          <img class="cimg" src="c/1.png">
-
-          <div class="meter">
-            <p class="meter-label">Rockbox on Android</p>
-            <div class="meter-track"><div class="meter-fill meter-old" style="--fill: 20%">20h</div></div>
+      <article class="meui-card">
+        <h2 data-i18n="bat.compare.title">Built for listening, not background apps</h2>
+        <p data-i18n="bat.compare.sub">Approximate wired earphone playback on a single charge.</p>
+        <div class="meter-list">
+          <div class="meter-row">
+            <div class="meter-head"><span data-i18n="bat.compare.androidRb">Rockbox on Android</span><strong>20h</strong></div>
+            <div class="meter-track"><div class="meter-bar" style="width:40%"></div></div>
           </div>
-          <div class="meter">
-            <p class="meter-label">Stock firmware (Android)</p>
-            <div class="meter-track"><div class="meter-fill meter-old" style="--fill: 50%">30h</div></div>
+          <div class="meter-row">
+            <div class="meter-head"><span data-i18n="bat.compare.stock">Stock firmware (Android)</span><strong>30h</strong></div>
+            <div class="meter-track"><div class="meter-bar" style="width:60%"></div></div>
           </div>
-          <div class="meter">
-            <p class="meter-label">With Nugget Y1!</p>
-            <div class="meter-track"><div class="meter-fill meter-new" style="--fill: 100%">50h</div></div>
-          </div>
-          <p class="note">Battery life is tested with AAC audio playing through wired earphones, volume at 50dB, WiFi and Bluetooth disabled. Visuals are an approximation. Battery hours are rounded up to the nearby value. Values may not be accurate and can fluctuate with variables.</p>
-        </div>
-      </section>
-
-      <!--FEATURES-->
-      <section class="window" id="features">
-        <div class="titlebar"><span>why_pick_me</span><span class="titlebar-buttons"><span>🗕</span><span>🗖</span><span>🗙</span></span></div>
-        <div class="window-body">
-          <img class="cimg" src="c/3.png">
-          <h2>Why not just use the Android version?</h2>
-          <p class="lead">Normally, Rockbox for the Y1 run as an app on top of Android 4.2.2. Why pick us?</p>
-          <div class="grid">
-            <article class="card"><h3>No battery drain</h3><p>Android keeps a whole, dated phone operating system awake behind your music. We took it out and you get 2.5x the battery life.</p></article>
-            <article class="card"><h3>Straight into Rockbox</h3><p>Power on and in under 10 seconds you're in. Power off or reboot right from the Rockbox menu.</p></article>
-            <article class="card"><h3>Properly loud</h3><p>The headphone amp runs at full strength, matching the stock maximum volume.</p></article>
-            <article class="card"><h3>Adjust the power</h3><p>Save battery in power-saver mode or overclock for heavy stuff.</p></article>
-            <article class="card"><h3>Support iPod Rockbox themes</h3><p>Natively supports iPod themes. Just adjust the screen size to Classic mode.</p></article>
-            <article class="card"><h3>It's still all Rockbox</h3><p>Every audio format, themes and fonts are supported.</p></article>
+          <div class="meter-row">
+            <div class="meter-head"><span data-i18n="bat.compare.nugget">Nugget for Y1</span><strong>50h</strong></div>
+            <div class="meter-track"><div class="meter-bar is-accent" style="width:100%"></div></div>
           </div>
         </div>
-      </section>
+      </article>
+    </section>
 
-      <!--INSTALL-->
-      <section class="window" id="install">
-        <div class="titlebar"><span>wizard</span><span class="titlebar-buttons"><span>🗕</span><span>🗖</span><span>🗙</span></span></div>
-        <div class="window-body">
-          <img class="cimg" src="c/2.png">
-          <h2>Installing takes a few minutes</h2>
-          <!-- <h3>Nugget for Y1 Tool (Recommended)</h3>
-          <ol class="steps">
-            <li><h3>Download our tool</h3><p>We built a tool for Mac and Windows that automatically sets up everything. It's safe, check our source code.</p></li>
-            <li><h3>Follow the instructions on screen</h3><p>The app will guide you through the process of flashing and set up everything automatically.</p></li>
-            <li><h3>Turn it on and configure</h3><p>When you're done, you can adjust settings and download themes.</p></li>
+    <!-- Three Interfaces -->
+    <section class="section" id="modes">
+      <div class="section-head">
+        <h2 data-i18n="modes.title">Three interfaces, one player</h2>
+        <p data-i18n="modes.sub">Pick your favorite default screen during setup, or switch anytime.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <img class="feature-icon-img" src="Icns/2133.png" alt="">
+          <h3 data-i18n="modes.rb.title">Rockbox</h3>
+          <p data-i18n="modes.rb.desc">Open-source music player with custom themes, gapless playback, lossless formats, and parametric EQ.</p>
+        </article>
+        <article class="feature-card">
+          <img class="feature-icon-img" src="Icns/2135.png" alt="">
+          <h3 data-i18n="modes.meui.title">MeUI</h3>
+          <p data-i18n="modes.meui.desc">Clean native interface built specifically for the Innioasis Y1 clickwheel.</p>
+        </article>
+        <article class="feature-card">
+          <img class="feature-icon-img" src="Icns/2138.png" alt="">
+          <h3 data-i18n="modes.cfg.title">Settings (ConfigApp)</h3>
+          <p data-i18n="modes.cfg.desc">Manage Bluetooth, power profiles, clickwheel feel, display eco mode, and USB modes in one place.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Install & Setup -->
+    <section class="section" id="install">
+      <div class="two-col">
+        <article class="meui-card">
+          <h2 data-i18n="install.updater.title">Install with Innioasis Updater CE</h2>
+          <ol class="install-steps">
+            <li data-i18n="install.updater.s1">Download Innioasis Updater CE from innioasis.app.</li>
+            <li data-i18n="install.updater.s2">Select Nugget for Y1 in the software dropdown and flash your device.</li>
+            <li data-i18n="install.updater.s3">Turn on and plug in your Y1 when flashing finishes.</li>
+            <li data-i18n="install.updater.s4">Run Web Setup to copy system files and customize your Y1.</li>
           </ol>
-          <p><a class="btn" href="https://github.com/norocoral/nugget-y1-tool/releases/">Download tool</a></p>
-          <p class="note">WARNING: Flashing replaces the stock firmware. While extremely rare, it can cause the malfunction of the device. We are not responsible of the damage to your device. Only the Y1 TypeA device is supported.</p>
-          <p style="text-align: center;">Or</p> -->
-          <details>
-            <summary>Innioasis Updater CE</summary>
-            <ol>
-              <li>
-                <h3>Download Innioasis Updater CE</h3>
-                <p>Nugget for Y1 is now available in the Innioasis Updater CE.</p>
-              </li>
-              <li>
-                <h3>Change the software to Nugget</h3>
-                <p>Once the app is open and drivers are installed, select 'Nugget for Y1' in the software dropdown. The app will guide you through the process of flashing.</p>
-              </li>
-              <li>
-                <h3>Turn it on and plug it in</h3>
-                <p>When flashing is complete, turn on Y1. You will see a screen telling you to plug in the device to the PC, do this.</p>
-              </li>
-              <li>
-                <h3>Unplug it, turn it on and configure</h3>
-                <p>When you're done, you can adjust settings and download themes.</p>
-              </li>
-            </ol>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://innioasis.app/" target="_blank" rel="noopener">
+              <i data-lucide="download"></i>
+              <span data-i18n="install.updater.btn">Download Innioasis Updater</span>
+            </a>
+          </div>
+        </article>
 
-            <p>
-              <a class="btn" href="https://innioasis.app/">Download Innioasis Updater</a>
-            </p>
+        <article class="meui-card">
+          <h2 data-i18n="install.web.title">Web Setup &amp; Updater</h2>
+          <p data-i18n="install.web.desc">Already flashed Nugget? Set up your SD card, install themes, and configure your Y1 straight from your browser.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="setup/sdcard/">
+              <i data-lucide="sliders-horizontal"></i>
+              <span data-i18n="install.web.setup">Open First-Time Setup</span>
+            </a>
+            <a class="btn btn-secondary" href="update/sdcard/">
+              <i data-lucide="refresh-cw"></i>
+              <span data-i18n="install.web.update">Update SD Card</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <article class="meui-card">
+        <h2 data-i18n="faq.title">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary data-i18n="faq.q1">Which Innioasis Y1 models are supported?</summary>
+            <p data-i18n="faq.a1">Nugget for Y1 supports the Innioasis Y1 Type-A hardware.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q2">Can I switch back to stock firmware?</summary>
+            <p data-i18n="faq.a2">Yes. You can re-flash stock firmware anytime using Innioasis Updater CE.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q3">How do I install iPod Classic Rockbox themes?</summary>
+            <p data-i18n="faq.a3">Pick a built-in theme or upload any iPod 6G theme .zip in Web Setup. Classic 240p resolution is enabled automatically.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q4">How do I update Nugget without losing my music?</summary>
+            <p data-i18n="faq.a4">Flash the latest boot image, then open the Web Updater. Your music, themes, and settings stay intact.</p>
           </details>
         </div>
-      </section>
+      </article>
+    </section>
 
-      <!--INFO-->
-      <section class="window" id="info">
-        <div class="titlebar"><span>info</span><span class="titlebar-buttons"><span>🗕</span><span>🗖</span><span>🗙</span></span></div>
-        <div class="window-body">
-          <footer class="footer">
-            <img src="favi.png" style="width: 200px;margin: 40px auto 40px auto;">
-            <p>Nugget Audio Brand</p>
-            <p>Not affiliated with Innioasis. Built on the open source <a href="https://www.rockbox.org">Rockbox</a> project.</p>
-          </footer>
+    <footer class="section footer-wrap">
+      <div class="footer-banner">
+        <img class="footer-img" src="2.png" alt="Innioasis Y1 with Rockbox" loading="lazy">
+        <div class="footer-overlay">
+          <p data-i18n="footer.text">Nugget Audio Brand · Not affiliated with Innioasis. Built on the open source Rockbox project.</p>
         </div>
-      </section>
-    </main>
+      </div>
+    </footer>
   </div>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide?.createIcons) window.lucide.createIcons();
+
+      const sectionIds = ["heroStage", "statement", "features", "highlights", "modes", "install", "faq"];
+      const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+      const railDots = [...document.querySelectorAll(".rail-dot")];
+
+      function updateRail() {
+        const vh = window.innerHeight;
+        const scrollY = window.scrollY;
+        const anchor = scrollY + vh * 0.35;
+
+        let activeIdx = 0;
+        for (let i = 0; i < sections.length; i++) {
+          if (anchor >= sections[i].offsetTop) activeIdx = i;
+        }
+
+        const sec = sections[activeIdx];
+        const secTop = sec.offsetTop;
+        const secSpan = Math.max(1, sec.offsetHeight - vh * 0.5);
+        const progress = Math.min(1, Math.max(0, (scrollY - secTop) / secSpan));
+
+        railDots.forEach((dot, i) => {
+          const isActive = i === activeIdx;
+          dot.classList.toggle("is-active", isActive);
+          const thumb = dot.querySelector(".rail-thumb");
+          if (thumb) {
+            thumb.style.transform = isActive ? `translateY(${progress * 100}%)` : "translateY(0%)";
+          }
+        });
+      }
+
+      window.addEventListener("scroll", updateRail, { passive: true });
+      window.addEventListener("resize", updateRail);
+      updateRail();
+
+      const menuBtn = document.getElementById("menuBtn");
+      const navMenu = document.getElementById("navMenu");
+      if (menuBtn && navMenu) {
+        menuBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const open = navMenu.classList.toggle("is-open");
+          menuBtn.setAttribute("aria-expanded", String(open));
+        });
+        document.addEventListener("click", (e) => {
+          if (!navMenu.contains(e.target) && e.target !== menuBtn) {
+            navMenu.classList.remove("is-open");
+            menuBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+    });
+  </script>
 </body>
-
-<script>
-  const scrollToast = document.getElementById("scrollToast");
-  const main = document.querySelector("main");
-  const windows = document.querySelectorAll("main > .window");
-
-  // Hide the toast as soon as the next window enters the viewport.
-  const toastObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          scrollToast.classList.add("hidden");
-          toastObserver.disconnect();
-        }
-      });
-    },
-    {
-      threshold: 0.1
-    }
-  );
-
-  const nextWindow = document.querySelector("main > .window:nth-of-type(2)");
-
-  if (nextWindow) {
-    toastObserver.observe(nextWindow);
-  }
-
-  // Preserve the existing window activation behavior.
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("active");
-        } else {
-          entry.target.classList.remove("active");
-        }
-      });
-    },
-    {
-      root: main,
-      threshold: 0.6
-    }
-  );
-
-  windows.forEach((window) => observer.observe(window));
-</script>
 </html>

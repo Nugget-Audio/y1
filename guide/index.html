@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    if (!location.pathname.endsWith("/") && !location.pathname.endsWith(".html")) {
+      location.replace(location.pathname + "/" + location.search + location.hash);
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guides — Nugget for Y1</title>
+  <link rel="icon" type="image/png" href="../favi.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="../i18n.js" defer></script>
+  <style>
+    .guide-main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 112px 20px 64px;
+    }
+    .guide-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .guide-header h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 0 0 10px;
+    }
+    .guide-header p {
+      color: var(--text-dim);
+      margin: 0;
+      font-size: 1.02rem;
+    }
+    .guide-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .guide-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 22px;
+      background: var(--surface);
+      border: 2px solid transparent;
+      border-radius: 26px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .guide-row:hover {
+      background: var(--surface-hi);
+      border-color: var(--border-hi);
+    }
+    .guide-row-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: var(--accent);
+      color: var(--accent-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .guide-row-icon svg.lucide {
+      width: 22px;
+      height: 22px;
+    }
+    .guide-row-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .guide-row-body h2 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 0 0 3px;
+    }
+    .guide-row-body p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-dim);
+    }
+    .guide-row-arrow {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../">
+        <img class="brand-icon" src="../favi.png" alt="">
+        <span>Nugget for Y1</span>
+      </a>
+
+      <nav class="nav-pills" id="navMenu" aria-label="Primary">
+        <a class="nav-pill" href="../"><i data-lucide="house"></i><span data-i18n="nav.home">Home</span></a>
+        <a class="nav-pill is-active" href="./"><i data-lucide="book"></i><span data-i18n="nav.guide">Guide</span></a>
+        <a class="nav-pill" href="../setup/sdcard/"><i data-lucide="arrow-down-to-line"></i><span data-i18n="nav.install">Install</span></a>
+        <a class="nav-pill" href="https://github.com/norocoral/nugget-y1#readme" target="_blank" rel="noopener"><i data-lucide="info"></i><span data-i18n="nav.about">About</span></a>
+        <a class="nav-pill" href="https://github.com/norocoral/nugget-y1/issues" target="_blank" rel="noopener"><i data-lucide="circle-question-mark"></i><span data-i18n="nav.help">Help</span></a>
+        <a class="nav-pill" href="https://github.com/norocoral/nugget-y1" target="_blank" rel="noopener"><i data-lucide="terminal"></i><span data-i18n="nav.developer">Developer</span></a>
+      </nav>
+
+      <div class="topbar-right">
+        <button type="button" class="lang-btn" id="langBtn"><i data-lucide="globe"></i><span>한국어</span></button>
+        <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="guide-main">
+    <div class="guide-header">
+      <h1 data-i18n="guide.title">Guides</h1>
+      <p data-i18n="guide.sub">Step-by-step guides for installing, setting up, and customizing Nugget on your Innioasis Y1.</p>
+    </div>
+
+    <ul class="guide-list">
+      <li>
+        <a class="guide-row" href="../inupdater/ftu/">
+          <span class="guide-row-icon" aria-hidden="true"><i data-lucide="book-open"></i></span>
+          <span class="guide-row-body">
+            <h2 data-i18n="guide.postInstall.title">Post-Install Guide</h2>
+            <p data-i18n="guide.postInstall.desc">Manual SD card steps after flashing Nugget with Innioasis Updater CE.</p>
+          </span>
+          <i data-lucide="chevron-right" class="guide-row-arrow"></i>
+        </a>
+      </li>
+
+      <li>
+        <a class="guide-row" href="https://innioasis.app/guide.html?model=Y1&software=rockbox-240p-recommended-y1" target="_blank" rel="noopener">
+          <span class="guide-row-icon" aria-hidden="true"><i data-lucide="download"></i></span>
+          <span class="guide-row-body">
+            <h2 data-i18n="guide.flash.title">Flashing Firmware</h2>
+            <p data-i18n="guide.flash.desc">How to flash Nugget for Y1 using Innioasis Updater CE.</p>
+          </span>
+          <i data-lucide="external-link" class="guide-row-arrow"></i>
+        </a>
+      </li>
+    </ul>
+  </main>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide?.createIcons) window.lucide.createIcons();
+
+      const menuBtn = document.getElementById("menuBtn");
+      const navMenu = document.getElementById("navMenu");
+      if (menuBtn && navMenu) {
+        menuBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const open = navMenu.classList.toggle("is-open");
+          menuBtn.setAttribute("aria-expanded", String(open));
+        });
+        document.addEventListener("click", (e) => {
+          if (!navMenu.contains(e.target) && e.target !== menuBtn) {
+            navMenu.classList.remove("is-open");
+            menuBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

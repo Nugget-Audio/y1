@@ -4,7 +4,7 @@
 
 export const I18N = {
   en: {
-    "brand.name": "Innioasis Y1",
+    "brand.name": "Nugget for Y1",
     "common.back": "Back",
     "common.next": "Continue",
     "common.skip": "Skip",
@@ -17,9 +17,19 @@ export const I18N = {
     "common.defaultImage": "Default image",
 
     // Setup page
-    "setup.pageTitle": "Set Up Your Innioasis Y1",
+    "setup.pageTitle": "Set Up Nugget for Y1",
     "setup.stepOf": "Step {current} of {total}",
     "setup.reviewStep": "Finish Setup",
+
+    // Step 0: Flash with Innioasis Updater CE (hidden when ?from=y1)
+    "s0.title": "Flash Nugget First",
+    "s0.lead": "If you haven't flashed Nugget for Y1 yet, install it with Innioasis Updater CE first.",
+    "s0.s1": "Open Innioasis Updater CE and select Nugget for Y1 (Type A).",
+    "s0.s2": "Follow the flashing guide to install the firmware onto your Y1.",
+    "s0.s3": "Turn on your Y1 and plug it into your computer, then continue below.",
+    "s0.firmwareBtn": "Download Firmware",
+    "s0.guideBtn": "Flashing Guide",
+    "s0.alreadyFlashed": "Already flashed? Click Continue to set up your SD card.",
 
     // Step 1: Language
     "s1.title": "Choose Your Language",
@@ -181,30 +191,30 @@ export const I18N = {
     "rev.downloadReleaseBtn": "Download rockbox_sdcard.zip",
     "rev.fetchError": "Download rockbox_sdcard.zip below, then select it here.",
     "rev.shaMismatch": "Checksum mismatch — this file does not match the latest release. Please download a fresh copy.",
-    "rev.writeDirectBtn": "Install to Innioasis Y1",
+    "rev.writeDirectBtn": "Install to Nugget for Y1",
     "rev.downloadBtn": "Download Setup File",
-    "rev.fsaNote": "Click \"Install to Innioasis Y1\" and choose your Y1 drive when prompted.",
-    "rev.noFsaNote": "Download the setup file and drag it onto your Innioasis Y1 drive. No need to unzip it.",
+    "rev.fsaNote": "Click \"Install to Nugget for Y1\" and choose your Y1 drive when prompted.",
+    "rev.noFsaNote": "Download the setup file and drag it onto your Nugget for Y1 drive. No need to unzip it.",
     "rev.statusChecking": "Checking latest release…",
     "rev.statusFetching": "Downloading system files… {pct}% ({loaded} / {total})",
     "rev.statusFetchingUnknown": "Downloading system files… {loaded}",
     "rev.statusVerifying": "Verifying file integrity…",
     "rev.statusPackaging": "Preparing setup package…",
-    "rev.statusPicking": "Select your Innioasis Y1 drive…",
-    "rev.statusWriting": "Copying to your Innioasis Y1… Please keep it plugged in.",
+    "rev.statusPicking": "Select your Nugget for Y1 drive…",
+    "rev.statusWriting": "Copying to your Nugget for Y1… Please keep it plugged in.",
     "rev.statusFlushing": "Finishing up… Almost done.",
-    "rev.statusDoneDirect": "Setup files copied to your Innioasis Y1 ({size}).",
-    "rev.statusDoneDownload": "Download complete ({size}). Drag drag_to_device.zip onto your Innioasis Y1 drive (no need to unzip).",
+    "rev.statusDoneDirect": "Setup files copied to your Nugget for Y1 ({size}).",
+    "rev.statusDoneDownload": "Download complete ({size}). Drag drag_to_device.zip onto your Nugget for Y1 drive (no need to unzip).",
     "rev.statusCancelled": "Cancelled. You can try again or download the setup file instead.",
     "rev.statusError": "Something went wrong: {msg}",
 
     // Drive verification dialog
     "dlg.title": "Check Your Drive",
-    "dlg.body": "This doesn't look like your Innioasis Y1 drive. Are you sure you selected the Y1?",
+    "dlg.body": "This doesn't look like your Nugget for Y1 drive. Are you sure you selected the Y1?",
     "dlg.confirm": "Yes, Continue",
 
     // Safely Eject section
-    "eject.title": "Safely Eject Your Innioasis Y1",
+    "eject.title": "Safely Eject Your Nugget for Y1",
     "eject.lead": "Once ejected and unplugged, your Y1 will automatically finish setup and restart.",
     "eject.win.title": "Windows",
     "eject.win.body": "Click the Safely Remove Hardware icon in the taskbar, select your Y1, and unplug once it says Safe to Remove.",
@@ -214,17 +224,17 @@ export const I18N = {
     "eject.linux.body": "Click Eject in your file manager before unplugging the USB cable.",
 
     // Update Mode page
-    "upd.pageTitle": "Update Your Innioasis Y1",
-    "upd.title": "Update Your Innioasis Y1",
+    "upd.pageTitle": "Update Nugget for Y1",
+    "upd.title": "Update Nugget for Y1",
     "upd.lead": "Install the latest system files. Your music, themes, and settings stay intact.",
     "upd.syncClock": "Sync device clock to computer time",
     "upd.fullSetupLink": "Want to change all settings? Open First-Time Setup",
-    "upd.writeDirectBtn": "Update Innioasis Y1",
+    "upd.writeDirectBtn": "Update Nugget for Y1",
     "upd.downloadBtn": "Download Update File",
   },
 
   ko: {
-    "brand.name": "Innioasis Y1",
+    "brand.name": "Nugget for Y1",
     "common.back": "이전",
     "common.next": "계속",
     "common.skip": "건너뛰기",
@@ -237,9 +247,19 @@ export const I18N = {
     "common.defaultImage": "기본 이미지",
 
     // Setup page
-    "setup.pageTitle": "Innioasis Y1 설정",
+    "setup.pageTitle": "Nugget for Y1 설정",
     "setup.stepOf": "{total}단계 중 {current}단계",
     "setup.reviewStep": "설정 완료",
+
+    // Step 0: Flash with Innioasis Updater CE (hidden when ?from=y1)
+    "s0.title": "먼저 Nugget 플래시하기",
+    "s0.lead": "아직 Nugget for Y1을 플래시하지 않았다면 Innioasis Updater CE로 먼저 설치하세요.",
+    "s0.s1": "Innioasis Updater CE에서 Nugget for Y1 (Type A)을 선택하세요.",
+    "s0.s2": "플래시 가이드에 따라 Y1에 펌웨어를 설치하세요.",
+    "s0.s3": "설치가 끝나면 Y1 전원을 켜고 컴퓨터에 연결한 뒤 아래에서 계속하세요.",
+    "s0.firmwareBtn": "펌웨어 다운로드",
+    "s0.guideBtn": "플래시 가이드",
+    "s0.alreadyFlashed": "이미 플래시했나요? 계속을 눌러 SD 카드 설정을 진행하세요.",
 
     // Step 1: Language
     "s1.title": "언어 선택",
@@ -401,30 +421,30 @@ export const I18N = {
     "rev.downloadReleaseBtn": "rockbox_sdcard.zip 다운로드",
     "rev.fetchError": "아래에서 rockbox_sdcard.zip을 내려받은 뒤 여기서 선택해 주세요.",
     "rev.shaMismatch": "체크섬 불일치 — 최신 릴리스 파일과 일치하지 않습니다. 새 파일을 다시 내려받아 주세요.",
-    "rev.writeDirectBtn": "Innioasis Y1에 설치",
+    "rev.writeDirectBtn": "Nugget for Y1에 설치",
     "rev.downloadBtn": "설치 파일 다운로드",
-    "rev.fsaNote": "\"Innioasis Y1에 설치\"를 누르고 창이 뜨면 Y1 드라이브를 선택하세요.",
-    "rev.noFsaNote": "설치 파일을 내려받은 뒤 압축을 풀지 말고 Innioasis Y1 드라이브에 그대로 끌어다 놓으세요.",
+    "rev.fsaNote": "\"Nugget for Y1에 설치\"를 누르고 창이 뜨면 Y1 드라이브를 선택하세요.",
+    "rev.noFsaNote": "설치 파일을 내려받은 뒤 압축을 풀지 말고 Nugget for Y1 드라이브에 그대로 끌어다 놓으세요.",
     "rev.statusChecking": "최신 릴리스 확인 중…",
     "rev.statusFetching": "시스템 파일 다운로드 중… {pct}% ({loaded} / {total})",
     "rev.statusFetchingUnknown": "시스템 파일 다운로드 중… {loaded}",
     "rev.statusVerifying": "파일 무결성 확인 중…",
     "rev.statusPackaging": "설치 파일 준비 중…",
-    "rev.statusPicking": "Innioasis Y1 드라이브를 선택하세요…",
-    "rev.statusWriting": "Innioasis Y1에 복사 중… 케이블을 뽑지 마세요.",
+    "rev.statusPicking": "Nugget for Y1 드라이브를 선택하세요…",
+    "rev.statusWriting": "Nugget for Y1에 복사 중… 케이블을 뽑지 마세요.",
     "rev.statusFlushing": "마무리 중… 잠시만 기다려 주세요.",
-    "rev.statusDoneDirect": "Innioasis Y1에 복사가 완료되었습니다 ({size}).",
+    "rev.statusDoneDirect": "Nugget for Y1에 복사가 완료되었습니다 ({size}).",
     "rev.statusDoneDownload": "다운로드가 완료되었습니다 ({size}). 압축을 풀지 말고 drag_to_device.zip을 Y1 드라이브에 끌어다 놓으세요.",
     "rev.statusCancelled": "취소되었습니다. 다시 시도하거나 설치 파일을 다운로드할 수 있습니다.",
     "rev.statusError": "문제가 발생했습니다: {msg}",
 
     // Drive verification dialog
     "dlg.title": "드라이브 확인",
-    "dlg.body": "선택한 폴더가 Innioasis Y1 드라이브가 아닌 것 같습니다. Y1을 정확히 선택하셨나요?",
+    "dlg.body": "선택한 폴더가 Nugget for Y1 드라이브가 아닌 것 같습니다. Y1을 정확히 선택하셨나요?",
     "dlg.confirm": "예, 계속 진행",
 
     // Safely Eject section
-    "eject.title": "Innioasis Y1 안전하게 꺼내기",
+    "eject.title": "Nugget for Y1 안전하게 꺼내기",
     "eject.lead": "안전하게 꺼내고 케이블을 분리하면 Y1이 자동으로 설정을 마치고 재시작됩니다.",
     "eject.win.title": "Windows",
     "eject.win.body": "작업 표시줄의 하드웨어 안전하게 제거 아이콘을 눌러 Y1을 꺼낸 뒤 케이블을 분리하세요.",
@@ -434,12 +454,12 @@ export const I18N = {
     "eject.linux.body": "파일 관리자에서 꺼내기를 누른 뒤 USB 케이블을 분리하세요.",
 
     // Update Mode page
-    "upd.pageTitle": "Innioasis Y1 업데이트",
-    "upd.title": "Innioasis Y1 업데이트",
+    "upd.pageTitle": "Nugget for Y1 업데이트",
+    "upd.title": "Nugget for Y1 업데이트",
     "upd.lead": "최신 시스템 파일을 설치합니다. 음악, 테마, 설정은 유지됩니다.",
     "upd.syncClock": "컴퓨터 시간에 맞춰 기기 시계 동기화",
     "upd.fullSetupLink": "모든 설정을 다시 바꾸고 싶나요? 처음 설정 열기",
-    "upd.writeDirectBtn": "Innioasis Y1 업데이트",
+    "upd.writeDirectBtn": "Nugget for Y1 업데이트",
     "upd.downloadBtn": "업데이트 파일 다운로드",
   },
 };

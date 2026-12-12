@@ -2,8 +2,13 @@
 <html lang="en" data-title-key="setup.pageTitle">
 <head>
   <meta charset="utf-8">
+  <script>
+    if (!location.pathname.endsWith("/") && !location.pathname.endsWith(".html")) {
+      location.replace(location.pathname + "/" + location.search + location.hash);
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Set Up Your Innioasis Y1</title>
+  <title>Set Up Nugget for Y1</title>
   <link rel="icon" type="image/png" href="../../favi.png">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
@@ -21,7 +26,7 @@
     <div class="topbar-inner is-centered">
       <a class="brand" href="../../">
         <img class="brand-icon" src="../../favi.png" alt="">
-        <span data-i18n="brand.name">Innioasis Y1</span>
+        <span data-i18n="brand.name">Nugget for Y1</span>
       </a>
     </div>
   </header>
@@ -32,11 +37,38 @@
       <ol class="step-dots" id="stepDots" aria-hidden="true"></ol>
 
       <form id="setupForm" novalidate>
+        <!-- STEP 0: Flash with Innioasis Updater CE (skipped when ?from=y1) -->
+        <section class="step-panel" data-step="0" hidden>
+          <div class="step-icon-badge icon-lg" aria-hidden="true"><i data-lucide="download"></i></div>
+          <h1 class="step-heading" tabindex="-1" data-i18n="s0.title">Flash Nugget First</h1>
+          <p class="lead" data-i18n="s0.lead">If you haven't flashed Nugget for Y1 yet, install it with Innioasis Updater CE first.</p>
+
+          <div class="transfer-box" style="text-align:left;max-width:520px;margin:0 auto 16px;">
+            <ol style="margin:0 0 18px;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--text-dim);">
+              <li data-i18n="s0.s1">Open Innioasis Updater CE and select Nugget for Y1 (Type A).</li>
+              <li data-i18n="s0.s2">Follow the flashing guide to install the firmware onto your Y1.</li>
+              <li data-i18n="s0.s3">Turn on your Y1 and plug it into your computer, then continue below.</li>
+            </ol>
+            <div class="transfer-actions" style="margin-top:0;">
+              <a class="btn btn-primary btn-sm" href="https://innioasis.app/firmware.html?view=firmware&brand=Innioasis&model=Y1&software=rockbox-240p-recommended-y1&type=A" target="_blank" rel="noopener">
+                <i data-lucide="download"></i>
+                <span data-i18n="s0.firmwareBtn">Download Firmware</span>
+              </a>
+              <a class="btn btn-secondary btn-sm" href="https://innioasis.app/guide.html?model=Y1&software=rockbox-240p-recommended-y1" target="_blank" rel="noopener">
+                <i data-lucide="book-open"></i>
+                <span data-i18n="s0.guideBtn">Flashing Guide</span>
+              </a>
+            </div>
+          </div>
+
+          <p class="note" data-i18n="s0.alreadyFlashed">Already flashed? Click Continue to set up your SD card.</p>
+        </section>
+
         <!-- STEP 1: Language -->
         <section class="step-panel" data-step="1">
           <div class="step-icon-badge icon-lg" aria-hidden="true"><i data-lucide="globe"></i></div>
           <h1 class="step-heading" tabindex="-1" data-i18n="s1.title">Choose Your Language</h1>
-          <p class="lead" data-i18n="s1.lead">Select the language you want to use on your Innioasis Y1.</p>
+          <p class="lead" data-i18n="s1.lead">Select the language you want to use on Nugget for Y1.</p>
 
           <fieldset class="card-fieldset">
             <legend data-i18n="s1.legend">Language</legend>
@@ -64,7 +96,7 @@
         <section class="step-panel" data-step="2" hidden>
           <div class="step-icon-badge icon-lg" aria-hidden="true"><i data-lucide="clock"></i></div>
           <h2 class="step-heading" tabindex="-1" data-i18n="s2.title">Date &amp; Time</h2>
-          <p class="lead" data-i18n="s2.lead">Set the clock on your Innioasis Y1.</p>
+          <p class="lead" data-i18n="s2.lead">Set the clock on Nugget for Y1.</p>
 
           <div class="clock-card" aria-live="off">
             <span class="note" data-i18n="s2.clockLabel">Device time</span>
@@ -552,7 +584,7 @@
         <section class="step-panel" data-step="13" hidden>
           <div class="step-icon-badge icon-lg" aria-hidden="true"><i data-lucide="check"></i></div>
           <h2 class="step-heading" tabindex="-1" data-i18n="rev.title">Ready to Install</h2>
-          <p class="lead" data-i18n="rev.lead">Review your choices below, then install to your Innioasis Y1.</p>
+          <p class="lead" data-i18n="rev.lead">Review your choices below, then install to Nugget for Y1.</p>
 
           <div class="summary-list" id="reviewSummary"></div>
 
@@ -577,7 +609,7 @@
             <div class="transfer-actions">
               <button type="button" class="btn btn-primary" id="writeDirectBtn">
                 <i data-lucide="hard-drive-download"></i>
-                <span data-i18n="rev.writeDirectBtn">Install to Innioasis Y1</span>
+                <span data-i18n="rev.writeDirectBtn">Install to Nugget for Y1</span>
               </button>
               <button type="button" class="btn btn-secondary" id="downloadZipBtn">
                 <i data-lucide="download"></i>
@@ -593,7 +625,7 @@
           </div>
 
           <div id="ejectSection" class="transfer-box" hidden>
-            <h3 data-i18n="eject.title">Safely Eject Your Innioasis Y1</h3>
+            <h3 data-i18n="eject.title">Safely Eject Your Nugget for Y1</h3>
             <p class="note" data-i18n="eject.lead">Once ejected and unplugged, your Y1 will automatically finish setup and restart.</p>
             <div class="eject-grid">
               <article class="eject-card" data-os="windows">
@@ -634,7 +666,7 @@
   <dialog class="confirm-dialog" id="driveWarnDialog" aria-labelledby="driveWarnTitle">
     <h3 id="driveWarnTitle" data-i18n="dlg.title">Check Your Drive</h3>
     <p id="driveWarnFolder" class="note" hidden style="margin-bottom:8px;"></p>
-    <p data-i18n="dlg.body">This doesn't look like your Innioasis Y1 drive. Are you sure you selected the Y1?</p>
+    <p data-i18n="dlg.body">This doesn't look like your Nugget for Y1 drive. Are you sure you selected the Y1?</p>
     <div class="dialog-actions">
       <button type="button" class="btn btn-secondary btn-sm" id="driveWarnCancel" data-i18n="common.cancel">Cancel</button>
       <button type="button" class="btn btn-primary btn-sm" id="driveWarnConfirm" data-i18n="dlg.confirm">Yes, Continue</button>

@@ -25,6 +25,8 @@ import {
   refreshIcons,
 } from "./packager.js";
 
+const FROM_Y1 = new URLSearchParams(location.search).get("from") === "y1";
+const START_STEP = FROM_Y1 ? 1 : 0;
 const TOTAL_STEPS = 13; // Steps 1–12 + Finish
 const OPTIONAL_STEPS = new Set([3, 6, 7, 10, 11]);
 
@@ -35,7 +37,7 @@ const PRESET_DEFAULTS = {
 };
 
 const state = {
-  step: 1,
+  step: START_STEP,
   bootRawBytes: null,
   wallpaperPngBytes: null,
   themeFile: null, // { name, bytes, cfgPath, cfgLines, repoFilename? }
@@ -105,7 +107,7 @@ function updateNextButtonLabel() {
 function buildStepDots() {
   const list = $("#stepDots");
   list.innerHTML = "";
-  for (let i = 1; i <= TOTAL_STEPS; i++) {
+  for (let i = START_STEP; i <= TOTAL_STEPS; i++) {
     const li = document.createElement("li");
     li.className = "step-dot";
     li.dataset.index = String(i);
@@ -121,17 +123,19 @@ function updateDotsUI() {
   });
 
   $("#srStepStatus").textContent =
-    state.step === TOTAL_STEPS
-      ? t("setup.reviewStep")
-      : t("setup.stepOf", { current: state.step, total: 12 });
+    state.step === 0
+      ? t("s0.title")
+      : state.step === TOTAL_STEPS
+        ? t("setup.reviewStep")
+        : t("setup.stepOf", { current: state.step, total: 12 });
 
-  $("#prevStepBtn").hidden = state.step === 1;
+  $("#prevStepBtn").hidden = state.step === START_STEP;
   $("#nextStepBtn").hidden = state.step === TOTAL_STEPS;
   updateNextButtonLabel();
 }
 
 function goToStep(nextStep, { focusHeading = true } = {}) {
-  const clamped = Math.max(1, Math.min(TOTAL_STEPS, nextStep));
+  const clamped = Math.max(START_STEP, Math.min(TOTAL_STEPS, nextStep));
   state.step = clamped;
 
   $$(".step-panel").forEach((panel) => {
@@ -1066,7 +1070,7 @@ function init() {
   $("#nextStepBtn").addEventListener("click", () => goToStep(state.step + 1));
   $("#setupForm").addEventListener("submit", (e) => e.preventDefault());
 
-  goToStep(1, { focusHeading: false });
+  goToStep(START_STEP, { focusHeading: false });
   refreshIcons();
 }
 
