@@ -7,6 +7,10 @@ import {
   GITHUB_LATEST_SDCARD_ZIP_URL,
   fetchLatestSha256,
   downloadLatestSdcardZip,
+  downloadModularRelease,
+  renderDevicePicker,
+  renderSoftwarePicker,
+  getSelectedProgramIds,
   verifySha256,
   listRepoThemes,
   formatBytes,
@@ -38,12 +42,42 @@ const PRESET_DEFAULTS = {
 
 const state = {
   step: START_STEP,
+  deviceId: "y1",
+  selectedPrograms: ["meui", "rockbox"],
   bootRawBytes: null,
   wallpaperPngBytes: null,
   themeFile: null, // { name, bytes, cfgPath, cfgLines, repoFilename? }
   sdcardZipBytes: null,
   busy: false,
 };
+
+function isProgramSelected(id) {
+  return Array.isArray(state.selectedPrograms) && state.selectedPrograms.includes(id);
+}
+
+function getActiveSteps() {
+  const steps = [];
+  if (!FROM_Y1) steps.push(0);
+  steps.push(1, "software", 2, 3, 4, 5, 6, 7, 8, 9);
+  if (isProgramSelected("rockbox")) steps.push(10, 11);
+  steps.push(12, 13);
+  return steps;
+}
+
+function syncProgramVisibility() {
+  for (const prog of ["meui", "rockbox"]) {
+    const radio = $(`input[name="default_boot"][value="${prog}"]`);
+    const card = radio?.closest(".choice-card");
+    const show = isProgramSelected(prog);
+    if (card) card.hidden = !show;
+    if (!show && radio?.checked) {
+      const fallback = $('input[name="default_boot"][value="configapp"]');
+      if (fallback) fallback.checked = true;
+    }
+  }
+  buildStepDots();
+  updateDotsUI();
+}
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
@@ -107,39 +141,44 @@ function updateNextButtonLabel() {
 function buildStepDots() {
   const list = $("#stepDots");
   list.innerHTML = "";
-  for (let i = START_STEP; i <= TOTAL_STEPS; i++) {
+  for (const stepId of getActiveSteps()) {
     const li = document.createElement("li");
     li.className = "step-dot";
-    li.dataset.index = String(i);
+    li.dataset.index = String(stepId);
     list.appendChild(li);
   }
 }
 
 function updateDotsUI() {
-  $$("#stepDots .step-dot").forEach((dot) => {
-    const idx = Number(dot.dataset.index);
-    dot.classList.toggle("is-done", idx < state.step);
-    dot.classList.toggle("is-current", idx === state.step);
+  const steps = getActiveSteps();
+  const curIdx = Math.max(0, steps.indexOf(state.step));
+  $$("#stepDots .step-dot").forEach((dot, idx) => {
+    dot.classList.toggle("is-done", idx < curIdx);
+    dot.classList.toggle("is-current", idx === curIdx);
   });
 
+  const lastStep = steps[steps.length - 1];
+  const numberedTotal = steps.filter((s) => s !== 0 && s !== lastStep).length;
+  const numberedCur = steps.slice(0, curIdx + 1).filter((s) => s !== 0 && s !== lastStep).length;
   $("#srStepStatus").textContent =
     state.step === 0
       ? t("s0.title")
-      : state.step === TOTAL_STEPS
+      : state.step === lastStep
         ? t("setup.reviewStep")
-        : t("setup.stepOf", { current: state.step, total: 12 });
+        : t("setup.stepOf", { current: numberedCur, total: numberedTotal });
 
-  $("#prevStepBtn").hidden = state.step === START_STEP;
-  $("#nextStepBtn").hidden = state.step === TOTAL_STEPS;
+  $("#prevStepBtn").hidden = curIdx === 0;
+  $("#nextStepBtn").hidden = curIdx === steps.length - 1;
   updateNextButtonLabel();
 }
 
 function goToStep(nextStep, { focusHeading = true } = {}) {
-  const clamped = Math.max(START_STEP, Math.min(TOTAL_STEPS, nextStep));
-  state.step = clamped;
+  const steps = getActiveSteps();
+  const resolved = steps.includes(nextStep) ? nextStep : steps[0];
+  state.step = resolved;
 
   $$(".step-panel").forEach((panel) => {
-    const isActive = Number(panel.dataset.step) === clamped;
+    const isActive = panel.dataset.step === String(resolved);
     panel.hidden = !isActive;
     if (isActive) {
       panel.scrollTop = 0;
@@ -148,12 +187,12 @@ function goToStep(nextStep, { focusHeading = true } = {}) {
 
   updateDotsUI();
 
-  if (clamped === TOTAL_STEPS) {
+  if (resolved === TOTAL_STEPS) {
     renderReview();
   }
 
   if (focusHeading) {
-    const heading = $(`.step-panel[data-step="${clamped}"] .step-heading`);
+    const heading = $(`.step-panel[data-step="${resolved}"] .step-heading`);
     heading?.focus({ preventScroll: true });
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -793,22 +832,27 @@ async function ensureSdcardZip() {
 
   setTransferStatus(t("rev.statusChecking"), "info");
   try {
-    const { bytes } = await downloadLatestSdcardZip((loaded, total) => {
-      if (total > 0) {
-        const pct = Math.min(100, Math.round((loaded / total) * 100));
-        prog.max = 100;
-        prog.value = pct;
-        setTransferStatus(
-          t("rev.statusFetching", {
-            pct,
-            loaded: formatBytes(loaded),
-            total: formatBytes(total),
-          }),
-          "info"
-        );
-      } else {
-        setTransferStatus(t("rev.statusFetchingUnknown", { loaded: formatBytes(loaded) }), "info");
-      }
+    const programIds = state.selectedPrograms;
+    const { bytes } = await downloadModularRelease({
+      deviceId: state.deviceId,
+      programIds,
+      onProgress: (loaded, total) => {
+        if (total > 0) {
+          const pct = Math.min(100, Math.round((loaded / total) * 100));
+          prog.max = 100;
+          prog.value = pct;
+          setTransferStatus(
+            t("rev.statusFetching", {
+              pct,
+              loaded: formatBytes(loaded),
+              total: formatBytes(total),
+            }),
+            "info"
+          );
+        } else {
+          setTransferStatus(t("rev.statusFetchingUnknown", { loaded: formatBytes(loaded) }), "info");
+        }
+      },
     });
     state.sdcardZipBytes = bytes;
     return bytes;
@@ -1064,10 +1108,42 @@ function init() {
   initStep6();
   initStep10();
   initStep11();
+  const refreshDeviceAndSoftwarePickers = () => {
+    renderDevicePicker($("#deviceSelectList"), {
+      selectedDeviceId: state.deviceId,
+      comingSoonLabel: t("sSoft.comingSoon"),
+      onChange: (devId) => {
+        state.deviceId = devId;
+        state.sdcardZipBytes = null;
+        refreshDeviceAndSoftwarePickers();
+      },
+    });
+    renderSoftwarePicker($("#softwarePkgList"), {
+      deviceId: state.deviceId,
+      selectedIds: state.selectedPrograms,
+      comingSoonLabel: t("sSoft.comingSoon"),
+      onChange: (ids) => {
+        state.selectedPrograms = ids;
+        state.sdcardZipBytes = null;
+        syncProgramVisibility();
+      },
+    });
+  };
   initStep13();
+  refreshDeviceAndSoftwarePickers();
+  syncProgramVisibility();
+  onLangChange(refreshDeviceAndSoftwarePickers);
 
-  $("#prevStepBtn").addEventListener("click", () => goToStep(state.step - 1));
-  $("#nextStepBtn").addEventListener("click", () => goToStep(state.step + 1));
+  $("#prevStepBtn").addEventListener("click", () => {
+    const steps = getActiveSteps();
+    const idx = steps.indexOf(state.step);
+    if (idx > 0) goToStep(steps[idx - 1]);
+  });
+  $("#nextStepBtn").addEventListener("click", () => {
+    const steps = getActiveSteps();
+    const idx = steps.indexOf(state.step);
+    if (idx >= 0 && idx + 1 < steps.length) goToStep(steps[idx + 1]);
+  });
   $("#setupForm").addEventListener("submit", (e) => e.preventDefault());
 
   goToStep(START_STEP, { focusHeading: false });

@@ -1,4 +1,4 @@
-name: Deploy GitHub Pages (with latest rockbox_sdcard.zip)
+name: Deploy GitHub Pages (with latest Nugget release assets)
 
 on:
   push:
@@ -32,20 +32,44 @@ jobs:
           rsync -a --exclude='.git' --exclude='.github' --exclude='_site' ./ _site/
           touch _site/.nojekyll
 
-      - name: Fetch latest stable rockbox_sdcard.zip & sha256sums.txt
+      - name: Fetch latest stable release assets from catalog.json
         run: |
+          set -euo pipefail
           mkdir -p _site/downloads
-          curl -fL --retry 3 \
-            "https://github.com/norocoral/nugget-y1/releases/latest/download/rockbox_sdcard.zip" \
-            -o _site/downloads/rockbox_sdcard.zip
-          curl -fL --retry 3 \
-            "https://github.com/norocoral/nugget-y1/releases/latest/download/sha256sums.txt" \
-            -o _site/downloads/sha256sums.txt
+          CATALOG="setup/shared/catalog.json"
+          REPO="$(jq -r '.releaseRepo' "$CATALOG")"
+          BASE_URL="https://github.com/${REPO}/releases/latest/download"
 
-      - name: Verify SHA-256 checksum
+          # Always fetch sha256sums.txt
+          curl -fL --retry 3 "${BASE_URL}/sha256sums.txt" -o _site/downloads/sha256sums.txt
+
+          # Fetch all-in-one (allsdcard.zip), decoupled device system ZIPs, and modular
+          # program packages declared in setup/shared/catalog.json (skipping unreleased ones).
+          ASSETS=$(jq -r '([.devices[].allInOneZip, .devices[].systemZip, .programs[].asset] | map(select(. != null)) | unique)[]' "$CATALOG")
+          AVAIL_JSON="[]"
+          for asset in $ASSETS; do
+            if curl -fsL --retry 2 "${BASE_URL}/${asset}" -o "_site/downloads/${asset}"; then
+              echo "[+] Fetched ${asset}"
+              AVAIL_JSON=$(jq --arg a "$asset" '. + [$a]' <<<"$AVAIL_JSON")
+            else
+              rm -f "_site/downloads/${asset}"
+              echo "[~] Optional/unreleased asset not found: ${asset} (skipped)"
+            fi
+          done
+          echo "$AVAIL_JSON" > _site/downloads/available.json
+
+      - name: Verify SHA-256 checksums
         working-directory: _site/downloads
         run: |
-          grep -E '[[:space:]]\*?rockbox_sdcard\.zip$' sha256sums.txt | sha256sum -c -
+          set -euo pipefail
+          for f in *.zip; do
+            [[ -f "$f" ]] || continue
+            if grep -qE "[[:space:]]\*?${f}$" sha256sums.txt; then
+              grep -E "[[:space:]]\*?${f}$" sha256sums.txt | sha256sum -c -
+            else
+              echo "[~] No sha256sums.txt entry for ${f} (skipped)"
+            fi
+          done
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

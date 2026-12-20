@@ -10,9 +10,40 @@
 
 export const RELEASES_URL = "https://github.com/norocoral/nugget-y1/releases/latest";
 export const GITHUB_LATEST_SDCARD_ZIP_URL =
-  "https://github.com/norocoral/nugget-y1/releases/latest/download/rockbox_sdcard.zip";
-export const LATEST_SDCARD_ZIP_URL = "../../downloads/rockbox_sdcard.zip";
+  "https://github.com/norocoral/nugget-y1/releases/latest/download/allsdcard.zip";
+export const LATEST_SDCARD_ZIP_URL = "../../downloads/allsdcard.zip";
+export const LATEST_SYSTEM_ZIP_URL = "../../downloads/nugget_system.zip";
 export const LATEST_SHA256SUMS_URL = "../../downloads/sha256sums.txt";
+export const CATALOG_URL = new URL("./catalog.json", import.meta.url).href;
+export const AVAILABLE_DOWNLOADS_URL = "../../downloads/available.json";
+
+/* Modular software packages (decoupled from required Nugget system ZIP) */
+export const SOFTWARE_PACKAGES = [
+  { id: "meui", name: "MeUI", url: "../../downloads/meui_pkg.zip", defaultSelected: true, available: true },
+  { id: "rockbox", name: "Rockbox", url: "../../downloads/rockbox_pkg.zip", defaultSelected: true, available: true },
+  { id: "ytm", name: "YTm", url: "../../downloads/ytm_pkg.zip", defaultSelected: false, available: false },
+  { id: "podbox", name: "PodBox", url: "../../downloads/podbox_pkg.zip", defaultSelected: false, available: false },
+];
+
+export async function loadCatalog() {
+  try {
+    const resp = await fetch(CATALOG_URL);
+    if (!resp.ok) return null;
+    return await resp.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function loadAvailableDownloads() {
+  try {
+    const resp = await fetch(AVAILABLE_DOWNLOADS_URL);
+    if (!resp.ok) return [];
+    return await resp.json();
+  } catch {
+    return [];
+  }
+}
 export const RB_THEMES_API = "https://api.github.com/repos/norocoral/y1/contents/RB_Themes";
 export const RB_THEMES_BASE = "../../RB_Themes/";
 
@@ -138,6 +169,153 @@ export async function fetchWithProgress(url, onProgress) {
     offset += chunk.byteLength;
   }
   return out;
+}
+
+/**
+ * Fetches the expected SHA-256 hex digest for any release asset from sha256sums.txt.
+ */
+export async function fetchAssetSha256(filename) {
+  try {
+    const resp = await fetch(LATEST_SHA256SUMS_URL);
+    if (!resp.ok) return null;
+    return parseSha256SumsText(await resp.text(), filename);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Downloads decoupled Nugget system ZIP + selected program packages from catalog.json
+ * when available in downloads/available.json, falling back to rockbox_sdcard.zip.
+ */
+export async function downloadModularRelease({ deviceId = "y1", programIds = null, onProgress } = {}) {
+  const [catalog, available] = await Promise.all([loadCatalog(), loadAvailableDownloads()]);
+  const availSet = new Set(Array.isArray(available) ? available : []);
+  const device = catalog?.devices?.find((d) => d.id === deviceId) || catalog?.devices?.[0];
+
+  if (device?.systemZip && availSet.has(device.systemZip)) {
+    const wantedPrograms = (catalog.programs || []).filter((p) => {
+      if (!p.asset || !availSet.has(p.asset)) return false;
+      if (Array.isArray(p.devices) && !p.devices.includes(device.id)) return false;
+      if (Array.isArray(programIds)) return programIds.includes(p.id);
+      return Boolean(p.defaultSelected);
+    });
+
+    const sysSha = await fetchAssetSha256(device.systemZip);
+    const systemBytes = await fetchWithProgress(`../../downloads/${device.systemZip}`, onProgress);
+    const sysCheck = await verifySha256(systemBytes, sysSha);
+    if (!sysCheck.skipped && !sysCheck.verified) {
+      throw new Error(`SHA-256 mismatch for ${device.systemZip}`);
+    }
+
+    const programZips = [];
+    for (const prog of wantedPrograms) {
+      const pSha = await fetchAssetSha256(prog.asset);
+      const pBytes = await fetchWithProgress(`../../downloads/${prog.asset}`, onProgress);
+      const pCheck = await verifySha256(pBytes, pSha);
+      if (!pCheck.skipped && !pCheck.verified) {
+        throw new Error(`SHA-256 mismatch for ${prog.asset}`);
+      }
+      programZips.push({ id: prog.id, name: prog.name, asset: prog.asset, bytes: pBytes });
+    }
+
+    /* Merge nugget_system.zip + selected *_pkg.zip into a single in-memory ZIP buffer */
+    const fflate = await loadFflate();
+    if (!fflate?.unzipSync) {
+      throw new Error("ZIP library (fflate) failed to load.");
+    }
+    const merged = new Map();
+    const mergeZip = (buf) => {
+      const entries = fflate.unzipSync(buf);
+      for (const [p, data] of Object.entries(entries)) {
+        if (!p.endsWith("/")) merged.set(p, data);
+      }
+    };
+    mergeZip(systemBytes);
+    for (const pz of programZips) mergeZip(pz.bytes);
+    const bytes = buildStoreZip(merged);
+    return { mode: "modular", device, systemBytes, programZips, bytes };
+  }
+
+  /* Fallback to all-in-one allsdcard.zip */
+  const legacy = await downloadLatestSdcardZip(onProgress);
+  return { mode: "legacy", device, ...legacy };
+}
+
+/**
+ * Renders radio cards for selecting target device from catalog.json
+ * into containerEl. Planned devices are shown disabled with comingSoonLabel.
+ */
+export async function renderDevicePicker(
+  containerEl,
+  { selectedDeviceId = "y1", comingSoonLabel = "Coming soon", onChange } = {}
+) {
+  if (!containerEl) return;
+  const catalog = await loadCatalog();
+  const devices = catalog?.devices || [
+    { id: "y1", name: "Innioasis Y1", status: "supported" },
+  ];
+  containerEl.innerHTML = "";
+  for (const dev of devices) {
+    const isSupported = dev.status === "supported";
+    const label = document.createElement("label");
+    label.className = "choice-card";
+    if (!isSupported) label.style.opacity = "0.55";
+    label.innerHTML = `
+      <span class="choice-card-top">
+        <input type="radio" name="target_device" value="${dev.id}" ${isSupported && dev.id === selectedDeviceId ? "checked" : ""} ${isSupported ? "" : "disabled"}>
+        <span class="choice-title">${dev.name}</span>
+        ${isSupported ? "" : `<span class="choice-badge">${comingSoonLabel}</span>`}
+      </span>
+    `;
+    const input = label.querySelector("input");
+    input?.addEventListener("change", () => {
+      if (input.checked) onChange?.(dev.id);
+    });
+    containerEl.appendChild(label);
+  }
+}
+
+/**
+ * Renders checkboxes for selecting modular software packages from catalog.json
+ * into containerEl. Unreleased packages are shown disabled with comingSoonLabel.
+ */
+export async function renderSoftwarePicker(
+  containerEl,
+  { deviceId = "y1", selectedIds = null, comingSoonLabel = "Coming soon", onChange } = {}
+) {
+  if (!containerEl) return;
+  const [catalog, available] = await Promise.all([loadCatalog(), loadAvailableDownloads()]);
+  const availSet = new Set(Array.isArray(available) ? available : []);
+  const programs = (catalog?.programs || SOFTWARE_PACKAGES).filter(
+    (p) => !Array.isArray(p.devices) || p.devices.includes(deviceId)
+  );
+  containerEl.innerHTML = "";
+  for (const prog of programs) {
+    const isAvail = prog.asset ? availSet.size === 0 || availSet.has(prog.asset) : Boolean(prog.available);
+    const isChecked = isAvail && (Array.isArray(selectedIds) ? selectedIds.includes(prog.id) : Boolean(prog.defaultSelected));
+    const label = document.createElement("label");
+    label.className = "choice-card";
+    if (!isAvail) label.style.opacity = "0.55";
+    label.innerHTML = `
+      <span class="choice-card-top">
+        <input type="checkbox" name="software_pkg" value="${prog.id}" ${isChecked ? "checked" : ""} ${isAvail ? "" : "disabled"}>
+        <span class="choice-title">${prog.name}</span>
+        ${isAvail ? "" : `<span class="choice-badge">${comingSoonLabel}</span>`}
+      </span>
+    `;
+    const input = label.querySelector("input");
+    input?.addEventListener("change", () => onChange?.(getSelectedProgramIds(containerEl)));
+    containerEl.appendChild(label);
+  }
+}
+
+export function getSelectedProgramIds(containerEl) {
+  if (!containerEl) return null;
+  const checked = [...containerEl.querySelectorAll('input[name="software_pkg"]:checked')].map(
+    (el) => el.value
+  );
+  return checked;
 }
 
 /**

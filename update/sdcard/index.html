@@ -44,6 +44,17 @@
       </div>
 
       <div class="transfer-box">
+        <fieldset class="card-fieldset" style="margin-bottom:14px; text-align:left;">
+          <legend data-i18n="sSoft.deviceLegend">Device</legend>
+          <div class="choice-grid cols-3" id="deviceSelectList"></div>
+        </fieldset>
+
+        <fieldset class="card-fieldset" style="margin-bottom:16px; text-align:left;">
+          <legend data-i18n="upd.softwareLegend">Device &amp; Software</legend>
+          <p class="note" data-i18n="upd.softwareNote" style="margin-bottom:10px;">Nugget OS is always updated. Pick which apps to include:</p>
+          <div class="choice-grid cols-2" id="softwarePkgList"></div>
+        </fieldset>
+
         <p class="note" id="fsaCapabilityNote" style="margin-bottom:10px;"></p>
 
         <div id="fetchErrorBox" class="banner banner-warn" hidden>

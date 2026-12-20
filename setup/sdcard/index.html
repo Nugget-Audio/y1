@@ -92,6 +92,24 @@
           </fieldset>
         </section>
 
+        <!-- STEP: Device & Software -->
+        <section class="step-panel" data-step="software" hidden>
+          <div class="step-icon-badge icon-lg" aria-hidden="true"><i data-lucide="package"></i></div>
+          <h2 class="step-heading" tabindex="-1" data-i18n="sSoft.title">Device &amp; Software</h2>
+          <p class="lead" data-i18n="sSoft.lead">Choose your device and the software you want installed.</p>
+
+          <fieldset class="card-fieldset" style="margin-bottom:18px;">
+            <legend data-i18n="sSoft.deviceLegend">Device</legend>
+            <div class="choice-grid cols-3" id="deviceSelectList"></div>
+          </fieldset>
+
+          <fieldset class="card-fieldset">
+            <legend data-i18n="sSoft.softwareLegend">Software to Install</legend>
+            <p class="note" data-i18n="sSoft.softwareNote" style="margin-bottom:10px;">Nugget OS is always installed. Options for unselected apps will be hidden.</p>
+            <div class="choice-grid cols-2" id="softwarePkgList"></div>
+          </fieldset>
+        </section>
+
         <!-- STEP 2: Date & Time -->
         <section class="step-panel" data-step="2" hidden>
           <div class="step-icon-badge icon-lg" aria-hidden="true"><i data-lucide="clock"></i></div>

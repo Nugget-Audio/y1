@@ -40,6 +40,14 @@ export const I18N = {
     "s1.ko.title": "한국어",
     "s1.ko.desc": "기기에서 한국어를 사용합니다.",
 
+    // Step: Device & Software
+    "sSoft.title": "Device & Software",
+    "sSoft.lead": "Choose your device and the software you want installed.",
+    "sSoft.deviceLegend": "Device",
+    "sSoft.softwareLegend": "Software to Install",
+    "sSoft.softwareNote": "Nugget OS is always installed. Options for unselected apps will be hidden.",
+    "sSoft.comingSoon": "Coming soon",
+
     // Step 2: Date & Time
     "s2.title": "Date & Time",
     "s2.lead": "Set the date and time.",
@@ -230,6 +238,8 @@ export const I18N = {
     "upd.syncClock": "Sync device clock to computer time",
     "upd.fullSetupLink": "Want to change all settings? Open First-Time Setup",
     "upd.writeDirectBtn": "Update Nugget for Y1",
+    "upd.softwareLegend": "Device & Software",
+    "upd.softwareNote": "Nugget OS is always updated. Pick which apps to include:",
     "upd.downloadBtn": "Download Update File",
   },
 
@@ -269,6 +279,14 @@ export const I18N = {
     "s1.en.desc": "기기에서 영어를 사용합니다.",
     "s1.ko.title": "한국어",
     "s1.ko.desc": "기기에서 한국어를 사용합니다.",
+
+    // Step: Device & Software
+    "sSoft.title": "기기 및 소프트웨어",
+    "sSoft.lead": "기기와 설치할 소프트웨어를 선택하세요.",
+    "sSoft.deviceLegend": "기기",
+    "sSoft.softwareLegend": "설치할 소프트웨어",
+    "sSoft.softwareNote": "Nugget OS는 항상 설치됩니다. 선택하지 않은 앱의 설정은 자동으로 숨겨집니다.",
+    "sSoft.comingSoon": "준비 중",
 
     // Step 2: Date & Time
     "s2.title": "날짜 및 시간",
@@ -460,6 +478,8 @@ export const I18N = {
     "upd.syncClock": "컴퓨터 시간에 맞춰 기기 시계 동기화",
     "upd.fullSetupLink": "모든 설정을 다시 바꾸고 싶나요? 처음 설정 열기",
     "upd.writeDirectBtn": "Nugget for Y1 업데이트",
+    "upd.softwareLegend": "기기 및 소프트웨어",
+    "upd.softwareNote": "Nugget OS는 항상 업데이트됩니다. 포함할 앱을 선택하세요:",
     "upd.downloadBtn": "업데이트 파일 다운로드",
   },
 };

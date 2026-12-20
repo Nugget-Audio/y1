@@ -1,0 +1,42 @@
+{
+  "releaseRepo": "norocoral/nugget-y1",
+  "devices": [
+    {
+      "id": "y1",
+      "name": "Innioasis Y1",
+      "status": "supported",
+      "systemZip": "nugget_system.zip",
+      "allInOneZip": "allsdcard.zip"
+    },
+    {
+      "id": "y2",
+      "name": "Innioasis Y2",
+      "status": "planned",
+      "systemZip": "nugget_system_y2.zip",
+      "allInOneZip": null
+    },
+    {
+      "id": "y3",
+      "name": "Innioasis Y3",
+      "status": "planned",
+      "systemZip": "nugget_system_y3.zip",
+      "allInOneZip": null
+    }
+  ],
+  "programs": [
+    {
+      "id": "meui",
+      "name": "MeUI",
+      "asset": "meui_pkg.zip",
+      "devices": ["y1"],
+      "defaultSelected": true
+    },
+    {
+      "id": "rockbox",
+      "name": "Rockbox",
+      "asset": "rockbox_pkg.zip",
+      "devices": ["y1"],
+      "defaultSelected": true
+    }
+  ]
+}

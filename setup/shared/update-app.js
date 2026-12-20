@@ -7,6 +7,10 @@ import {
   GITHUB_LATEST_SDCARD_ZIP_URL,
   fetchLatestSha256,
   downloadLatestSdcardZip,
+  downloadModularRelease,
+  renderDevicePicker,
+  renderSoftwarePicker,
+  getSelectedProgramIds,
   verifySha256,
   formatBytes,
   detectOS,
@@ -24,6 +28,7 @@ const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
 
 const state = {
+  deviceId: "y1",
   sdcardZipBytes: null,
   busy: false,
 };
@@ -97,22 +102,27 @@ async function ensureSdcardZip() {
 
   setTransferStatus(t("rev.statusChecking"), "info");
   try {
-    const { bytes } = await downloadLatestSdcardZip((loaded, total) => {
-      if (total > 0) {
-        const pct = Math.min(100, Math.round((loaded / total) * 100));
-        prog.max = 100;
-        prog.value = pct;
-        setTransferStatus(
-          t("rev.statusFetching", {
-            pct,
-            loaded: formatBytes(loaded),
-            total: formatBytes(total),
-          }),
-          "info"
-        );
-      } else {
-        setTransferStatus(t("rev.statusFetchingUnknown", { loaded: formatBytes(loaded) }), "info");
-      }
+    const programIds = getSelectedProgramIds($("#softwarePkgList"));
+    const { bytes } = await downloadModularRelease({
+      deviceId: state.deviceId,
+      programIds,
+      onProgress: (loaded, total) => {
+        if (total > 0) {
+          const pct = Math.min(100, Math.round((loaded / total) * 100));
+          prog.max = 100;
+          prog.value = pct;
+          setTransferStatus(
+            t("rev.statusFetching", {
+              pct,
+              loaded: formatBytes(loaded),
+              total: formatBytes(total),
+            }),
+            "info"
+          );
+        } else {
+          setTransferStatus(t("rev.statusFetchingUnknown", { loaded: formatBytes(loaded) }), "info");
+        }
+      },
     });
     state.sdcardZipBytes = bytes;
     return bytes;
@@ -148,6 +158,24 @@ async function packageUpdate() {
 
 function init() {
   initLang();
+  const refreshPickers = () => {
+    renderDevicePicker($("#deviceSelectList"), {
+      selectedDeviceId: state.deviceId,
+      comingSoonLabel: t("sSoft.comingSoon"),
+      onChange: (devId) => {
+        state.deviceId = devId;
+        state.sdcardZipBytes = null;
+        refreshPickers();
+      },
+    });
+    renderSoftwarePicker($("#softwarePkgList"), {
+      deviceId: state.deviceId,
+      comingSoonLabel: t("sSoft.comingSoon"),
+      onChange: () => { state.sdcardZipBytes = null; },
+    });
+  };
+  refreshPickers();
+  onLangChange(refreshPickers);
   loadFflate();
   updateFsaNote();
 
