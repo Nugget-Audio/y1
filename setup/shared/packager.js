@@ -1,6 +1,6 @@
 /* =========================================================
    Innioasis Y1 — Packager, GitHub Releases + SHA-256 & USB Writer
-   - Queries latest non-prerelease release from norocoral/nugget-y1
+   - Queries latest non-prerelease release from nugget-audio/nugget-y1
    - Verifies SHA-256 checksums via Web Crypto API
    - Lists built-in themes from /RB_Themes
    - Converts boot image (480x360 BGRA) & wallpaper (480x360 PNG)
@@ -8,9 +8,9 @@
    - Writes directly via File System Access API with .y1_ftu_id check
    ========================================================= */
 
-export const RELEASES_URL = "https://github.com/norocoral/nugget-y1/releases/latest";
+export const RELEASES_URL = "https://github.com/Nugget-Audio/nugget-y1/releases/latest";
 export const GITHUB_LATEST_SDCARD_ZIP_URL =
-  "https://github.com/norocoral/nugget-y1/releases/latest/download/allsdcard.zip";
+  "https://github.com/Nugget-Audio/nugget-y1/releases/latest/download/allsdcard.zip";
 export const LATEST_SDCARD_ZIP_URL = "../../downloads/allsdcard.zip";
 export const LATEST_SYSTEM_ZIP_URL = "../../downloads/nugget_system.zip";
 export const LATEST_SHA256SUMS_URL = "../../downloads/sha256sums.txt";
@@ -44,7 +44,7 @@ export async function loadAvailableDownloads() {
     return [];
   }
 }
-export const RB_THEMES_API = "https://api.github.com/repos/norocoral/y1/contents/RB_Themes";
+export const RB_THEMES_API = "https://api.github.com/repos/Nugget-Audio/y1/contents/RB_Themes";
 export const RB_THEMES_BASE = "../../RB_Themes/";
 
 let fflatePromise = null;
