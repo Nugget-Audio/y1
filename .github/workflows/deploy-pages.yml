@@ -33,6 +33,8 @@ jobs:
           touch _site/.nojekyll
 
       - name: Fetch latest stable release assets from catalog.json
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           mkdir -p _site/downloads
@@ -40,18 +42,22 @@ jobs:
           DEFAULT_REPO="$(jq -r '.releaseRepo' "$CATALOG")"
           : > _site/downloads/sha256sums.txt
 
-          # Collect unique repos (default + per-program releaseRepo) and merge their sha256sums.txt
+          # Cache latest release metadata from GitHub API per unique repo
+          mkdir -p /tmp/gh_releases
           REPOS=$(jq -r '([.releaseRepo] + [.programs[].releaseRepo // empty] | unique)[]' "$CATALOG")
           for repo in $REPOS; do
-            if curl -fsL --retry 2 "https://github.com/${repo}/releases/latest/download/sha256sums.txt" -o /tmp/repo_sums.txt; then
-              cat /tmp/repo_sums.txt >> _site/downloads/sha256sums.txt
-              echo "" >> _site/downloads/sha256sums.txt
-              echo "[+] Merged sha256sums.txt from ${repo}"
+            safe="${repo//\//_}"
+            if curl -fsL --retry 2 \
+              -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              "https://api.github.com/repos/${repo}/releases/latest" \
+              -o "/tmp/gh_releases/${safe}.json"; then
+              echo "[+] Fetched GitHub release API metadata for ${repo}"
             else
-              echo "[~] No sha256sums.txt in ${repo} (skipped)"
+              echo "{}" > "/tmp/gh_releases/${safe}.json"
+              echo "[~] No GitHub release metadata for ${repo} (skipped)"
             fi
           done
-          rm -f /tmp/repo_sums.txt
 
           # Fetch device system/all-in-one ZIPs from default repo, and each program's asset from its own releaseRepo
           AVAIL_JSON="[]"
@@ -62,15 +68,25 @@ jobs:
 
           while IFS=$'\t' read -r repo asset; do
             [[ -z "$asset" ]] && continue
+            safe="${repo//\//_}"
             url="https://github.com/${repo}/releases/latest/download/${asset}"
             if curl -fsL --retry 2 "$url" -o "_site/downloads/${asset}"; then
               echo "[+] Fetched ${asset} from ${repo}"
               AVAIL_JSON=$(jq --arg a "$asset" '. + [$a]' <<<"$AVAIL_JSON")
+              # Extract SHA-256 digest from GitHub Releases API (format: "sha256:<hex>")
+              digest=$(jq -r --arg a "$asset" '.assets[]? | select(.name == $a) | .digest // empty' "/tmp/gh_releases/${safe}.json" | sed 's/^sha256://')
+              if [[ -n "$digest" ]]; then
+                echo "${digest}  ${asset}" >> _site/downloads/sha256sums.txt
+              else
+                # Fallback: compute hash of freshly downloaded asset so web client can verify
+                (cd _site/downloads && sha256sum "${asset}") >> _site/downloads/sha256sums.txt
+              fi
             else
               rm -f "_site/downloads/${asset}"
               echo "[~] Optional/unreleased asset not found: ${asset} in ${repo} (skipped)"
             fi
           done <<< "$ENTRIES"
+          rm -rf /tmp/gh_releases
           echo "$AVAIL_JSON" > _site/downloads/available.json
 
       - name: Verify SHA-256 checksums
