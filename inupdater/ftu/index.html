@@ -17,16 +17,6 @@
 
   <div class="page">
 
-    <!--MEUI PREVIEW BANNER-->
-    <aside class="meui-banner" aria-label="New Setup UI">
-      <div class="meui-banner-inner">
-        <span class="meui-banner-badge">Preview</span>
-        <span class="meui-banner-text">Test the new Innioasis Y1 Setup UI</span>
-        <a class="meui-banner-cta" href="../../setup/sdcard/">Try New Setup</a>
-        <a class="meui-banner-cta" href="../../update/sdcard/">Try New Updater</a>
-      </div>
-    </aside>
-
     <!--HEADER-->
     <header class="topbar">
       <div class="topbar-inner">
@@ -36,16 +26,18 @@
         </a>
 
         <nav class="nav-pills" id="navMenu" aria-label="Primary">
-          <a class="nav-pill" href="../../"><i data-lucide="house"></i><span>Home</span></a>
-          <a class="nav-pill is-active" href="../../guide/"><i data-lucide="book"></i><span>Guide</span></a>
-          <a class="nav-pill" href="../../setup/sdcard/"><i data-lucide="arrow-down-to-line"></i><span>Install</span></a>
-          <a class="nav-pill" href="https://github.com/nugget-audio/nugget-y1#readme" target="_blank" rel="noopener"><i data-lucide="info"></i><span>About</span></a>
-          <a class="nav-pill" href="https://github.com/nugget-audio/nugget-y1/issues" target="_blank" rel="noopener"><i data-lucide="circle-question-mark"></i><span>Help</span></a>
-          <a class="nav-pill" href="https://github.com/nugget-audio/nugget-y1" target="_blank" rel="noopener"><i data-lucide="terminal"></i><span>Developer</span></a>
+          <a class="nav-pill" href="../../"><i data-lucide="house"></i><span data-i18n="nav.home">Home</span></a>
+          <a class="nav-pill" href="../../software/"><i data-lucide="package"></i><span data-i18n="nav.software">Software</span></a>
+          <a class="nav-pill" href="../../blog/"><i data-lucide="newspaper"></i><span data-i18n="nav.blog">Blog</span></a>
+          <a class="nav-pill is-active" href="../../guide/"><i data-lucide="book"></i><span data-i18n="nav.guide">Guide</span></a>
+          <a class="nav-pill" href="../../setup/sdcard/"><i data-lucide="arrow-down-to-line"></i><span data-i18n="nav.install">Install</span></a>
+          <a class="nav-pill" href="https://github.com/nugget-audio/nugget-y1#readme" target="_blank" rel="noopener"><i data-lucide="info"></i><span data-i18n="nav.about">About</span></a>
+          <a class="nav-pill" href="https://github.com/nugget-audio/nugget-y1/issues" target="_blank" rel="noopener"><i data-lucide="circle-question-mark"></i><span data-i18n="nav.help">Help</span></a>
+          <a class="nav-pill" href="https://github.com/Nugget-Audio/nugget-y1/tree/main/docs" target="_blank" rel="noopener"><i data-lucide="terminal"></i><span data-i18n="nav.developer">Developer</span></a>
         </nav>
 
         <div class="topbar-right">
-          <button type="button" class="lang-btn" id="langBtn">한국어</button>
+          <button type="button" class="lang-btn" id="langBtn"><i data-lucide="globe"></i><span>한국어</span></button>
           <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">
             <i data-lucide="menu"></i>
           </button>

@@ -1,0 +1,22 @@
+{
+  "banner": {
+    "enabled": true,
+    "post": "vera2d2",
+    "text": "Ver 2.2: More software for you to install on the device. Update now",
+    "textKo": "버전 2.2: 기기에 설치할 수 있는 소프트웨어가 더 추가되었습니다. 지금 업데이트하세요"
+  },
+  "posts": [
+    {
+      "slug": "vera2d2",
+      "title": "Release Nugget Ver 2.2",
+      "titleKo": "Nugget 버전 2.2 출시 공지",
+      "date": "2026-12-21"
+    },
+    {
+      "slug": "welcome",
+      "title": "Welcome to Nugget",
+      "titleKo": "Nugget에 오신 것을 환영해요",
+      "date": "2026-12-21"
+    }
+  ]
+}

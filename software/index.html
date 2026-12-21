@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    if (!location.pathname.endsWith("/") && !location.pathname.endsWith(".html")) {
+      location.replace(location.pathname + "/" + location.search + location.hash);
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software — Nugget for Y1</title>
+  <link rel="icon" type="image/png" href="../favi.png">
+  <meta name="description" content="Explore and download players and apps for Nugget on Innioasis Y1: MeUI, Rockbox, Pear, MyLunch, and YouTube Music.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="../i18n.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../favi.png" alt="">
+          <span>Nugget for Y1</span>
+        </a>
+
+        <nav class="nav-pills" id="navMenu" aria-label="Primary">
+          <a class="nav-pill" href="../"><i data-lucide="house"></i><span data-i18n="nav.home">Home</span></a>
+          <a class="nav-pill is-active" href="./"><i data-lucide="package"></i><span data-i18n="nav.software">Software</span></a>
+          <a class="nav-pill" href="../blog/"><i data-lucide="newspaper"></i><span data-i18n="nav.blog">Blog</span></a>
+          <a class="nav-pill" href="../guide/"><i data-lucide="book"></i><span data-i18n="nav.guide">Guide</span></a>
+          <a class="nav-pill" href="../setup/sdcard/"><i data-lucide="arrow-down-to-line"></i><span data-i18n="nav.install">Install</span></a>
+          <a class="nav-pill" href="https://github.com/nugget-audio/nugget-y1#readme" target="_blank" rel="noopener"><i data-lucide="info"></i><span data-i18n="nav.about">About</span></a>
+          <a class="nav-pill" href="https://github.com/nugget-audio/nugget-y1/issues" target="_blank" rel="noopener"><i data-lucide="circle-question-mark"></i><span data-i18n="nav.help">Help</span></a>
+          <a class="nav-pill" href="https://github.com/Nugget-Audio/nugget-y1/tree/main/docs" target="_blank" rel="noopener"><i data-lucide="terminal"></i><span data-i18n="nav.developer">Developer</span></a>
+        </nav>
+
+        <div class="topbar-right">
+          <button type="button" class="lang-btn" id="langBtn"><i data-lucide="globe"></i><span>한국어</span></button>
+          <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="section section-statement" style="padding-top:120px;padding-bottom:24px;">
+      <h2 data-i18n="sw.title">Software for Nugget</h2>
+    </section>
+
+    <section class="section" style="padding-top:12px;">
+      <div class="feature-grid" id="swGrid" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <script>
+    const SW_META = {
+      meui:    { icon: "music" },
+      rockbox: { icon: "disc-3" },
+      pear:    { icon: "smartphone" },
+      mylunch: { icon: "palette" },
+      ytm:     { icon: "radio" }
+    };
+
+    let cachedCatalog = null;
+
+    function renderSoftware() {
+      const grid = document.getElementById("swGrid");
+      if (!grid || !cachedCatalog) return;
+      const tr = (k, fb) => (window.t && window.t(k) !== k ? window.t(k) : fb);
+      const defRepo = cachedCatalog.releaseRepo || "Nugget-Audio/nugget-y1";
+
+      grid.innerHTML = (cachedCatalog.programs || []).map((p) => {
+        const info = SW_META[p.id] || { icon: "package" };
+        const repo = p.releaseRepo || defRepo;
+        const dlUrl = `https://github.com/${repo}/releases/latest/download/${p.asset}`;
+        const infoUrl = `https://github.com/${repo}#readme`;
+        const helpUrl = `https://github.com/${repo}/issues`;
+        return `
+          <article class="feature-card">
+            <h3>${p.name}</h3>
+            <div class="feature-visual">
+              <div class="usb-badge-row">
+                <a class="usb-pill" href="${dlUrl}" target="_blank" rel="noopener"><i data-lucide="download"></i><span>${tr("sw.download", "Download")}</span></a>
+                <a class="usb-pill" href="${infoUrl}" target="_blank" rel="noopener"><i data-lucide="info"></i><span>${tr("sw.info", "Info")}</span></a>
+                <a class="usb-pill" href="${helpUrl}" target="_blank" rel="noopener"><i data-lucide="circle-question-mark"></i><span>${tr("nav.help", "Help")}</span></a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      if (window.lucide?.createIcons) window.lucide.createIcons();
+    }
+
+    async function loadSoftware() {
+      try {
+        const res = await fetch("../setup/shared/catalog.json");
+        cachedCatalog = await res.json();
+        renderSoftware();
+      } catch {
+        const grid = document.getElementById("swGrid");
+        if (grid) grid.innerHTML = `<p style="text-align:center;color:var(--text-dim);">Failed to load software catalog.</p>`;
+      }
+    }
+
+    window.addEventListener("langchange", renderSoftware);
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide?.createIcons) window.lucide.createIcons();
+      const menuBtn = document.getElementById("menuBtn");
+      const navMenu = document.getElementById("navMenu");
+      if (menuBtn && navMenu) {
+        menuBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const open = navMenu.classList.toggle("is-open");
+          menuBtn.setAttribute("aria-expanded", String(open));
+        });
+        document.addEventListener("click", (e) => {
+          if (!navMenu.contains(e.target) && e.target !== menuBtn) {
+            navMenu.classList.remove("is-open");
+            menuBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+      loadSoftware();
+    });
+  </script>
+</body>
+</html>

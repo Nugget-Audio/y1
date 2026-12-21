@@ -16,7 +16,10 @@
   let fallbackDict = {};
   let activeDict = {};
 
-  const scriptSrc = document.currentScript?.src || document.baseURI;
+  const scriptSrc =
+    document.currentScript?.src ||
+    document.querySelector('script[src*="i18n.js"]')?.src ||
+    document.baseURI;
   const baseUrl = new URL("locales/", scriptSrc);
 
   async function loadLocale(code) {
@@ -117,6 +120,47 @@
         const next = SUPPORTED_LANGS[(idx + 1) % SUPPORTED_LANGS.length];
         setLang(next.code);
       });
+    }
+
+    initBlogBanner();
+  }
+
+  let blogBannerData = null;
+
+  function renderBlogBanner() {
+    if (!blogBannerData || !blogBannerData.enabled || !blogBannerData.post) return;
+    const isKo = currentLang === "ko";
+    const text = (isKo && blogBannerData.textKo) ? blogBannerData.textKo : (blogBannerData.text || "");
+    if (!text) return;
+    let el = document.getElementById("nuggetBlogBanner");
+    if (!el) {
+      const blogHref = new URL(`blog/?post=${encodeURIComponent(blogBannerData.post)}`, new URL("./", scriptSrc)).href;
+      el = document.createElement("a");
+      el.id = "nuggetBlogBanner";
+      el.href = blogHref;
+      el.style.cssText =
+        "display:block;width:100%;text-align:center;padding:8px 16px;font-size:0.88rem;font-weight:600;" +
+        "background:var(--accent,#e8b6fb);color:var(--accent-text,#303f42);text-decoration:none;border-radius:100px;margin-bottom:8px";
+      const topbar = document.querySelector(".topbar");
+      if (topbar) topbar.prepend(el);
+      else document.body.prepend(el);
+    }
+    el.textContent = text;
+  }
+
+  async function initBlogBanner() {
+    try {
+      const manifestUrl = new URL("blogs/blogs.json", new URL("./", scriptSrc));
+      const resp = await fetch(manifestUrl);
+      if (!resp.ok) return;
+      const json = await resp.json();
+      if (json && json.banner && json.banner.enabled) {
+        blogBannerData = json.banner;
+        renderBlogBanner();
+        window.addEventListener("langchange", renderBlogBanner);
+      }
+    } catch {
+      // ignore if blogs.json not present
     }
   }
 
