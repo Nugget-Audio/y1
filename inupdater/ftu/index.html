@@ -16,6 +16,28 @@
 <body>
 
   <div class="page">
+        <dialog id="webSetupModal" class="window">
+      <div class="titlebar"><span>Recommended</span></div>
+      <div class="window-body">
+        <h2>Use the Web Installer / Updater</h2>
+        <p class="lead">The easiest way to set up or update your Innioasis Y1 is with our Web Installer &amp; Updater — it automatically downloads the required Nugget system files and your chosen players (MeUI, Rockbox, Pear, MyLunch) straight to your SD card.</p>
+        <p>
+          <a class="btn" href="../../setup/sdcard/">Open Web Installer</a>
+          <a class="btn" href="../../update/sdcard/">Open Web Updater</a>
+        </p>
+        <p class="note"><a href="#top" id="closeWebSetupModal">Continue to manual guide</a></p>
+      </div>
+    </dialog>
+    <script>
+      (function () {
+        var m = document.getElementById("webSetupModal");
+        if (m && typeof m.showModal === "function") m.showModal();
+        document.getElementById("closeWebSetupModal")?.addEventListener("click", function (e) {
+          e.preventDefault();
+          if (m) m.close();
+        });
+      })();
+    </script>
 
     <!--HEADER-->
     <header class="topbar">
@@ -71,10 +93,11 @@
           <img class="cimg" src="../../c/1.png">
 
           <ol class="steps">
-            <li><h3>Download ZIP file on GitHub</h3><p>Download 'rockbox_sdcard.zip' in the latest release.</p></li>
-            <li><h3>Extract the ZIP file</h3><p>Once extracted, you should see a '.rockbox' and '.system' folder.*</p></li>
+            <li><h3>Download the required Nugget System ZIP</h3><p>Download <strong>nugget_system.zip</strong> from the latest <a href="https://github.com/Nugget-Audio/nugget-y1/releases/" target="_blank" rel="noopener">Nugget for Y1 release</a>. This provides the required <code>.system</code> folder.</p></li>
+            <li><h3>Download your software package(s)</h3><p>Download the player(s) you want (<strong>MeUI</strong>, <strong>Rockbox</strong>, <strong>Pear</strong>, <strong>MyLunch</strong>) from the <a href="../../software/">Software page</a>.</p></li>
+            <li><h3>Extract the ZIP files</h3><p>Once extracted, you should have the required <code>.system</code> folder plus your player folders (e.g. <code>.rockbox</code>, <code>.meui</code>, <code>.pear</code>, <code>.mylunch</code>).*</p></li>
           </ol>
-          <p><a class="btn" href="https://github.com/Nugget-Audio/rockbox/releases/">Download</a></p>
+          <p><a class="btn" href="https://github.com/Nugget-Audio/nugget-y1/releases/" target="_blank" rel="noopener">Download System</a> <a class="btn" href="../../software/">Download Software</a></p>
           <p class="note">*Press Cmd + Shift + Period to see hidden folders</p>
         </div>
       </section>
@@ -110,11 +133,11 @@
       <section class="window" id="3">
         <div class="titlebar"><span>Step 3</span></div>
         <div class="window-body">
-          <h2>Put the extracted rockbox_sdcard files on the Y1</h2>
+          <h2>Put the extracted system &amp; software files on the Y1</h2>
           <p class="lead">You may need to manually shut the device down in order to boot.</p>
 
           <ol class="steps">
-            <li><h3>Copy the extracted folders</h3><p>.rockbox, .system and any others</p></li>
+            <li><h3>Copy the extracted folders</h3><p>Copy the required <code>.system</code> folder along with your player folders (<code>.rockbox</code>, <code>.meui</code>, <code>.pear</code>, <code>.mylunch</code>, etc.)</p></li>
             <li><h3>Paste them in the root of the Y1</h3><p>Replace files if requested</p></li>
             <li><h3>Eject</h3><p>You should eject after every time you plug it into a computer.</p></li>
           </ol>
