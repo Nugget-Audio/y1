@@ -35,7 +35,7 @@ const TRANSLATIONS = [
   [`Download files required`, `필요한 파일 다운로드`],
   [`You will need to download files to proceed with next steps.`, `다음 단계로 진행하려면 파일을 내려받아야 해요.`],
   [`Download ZIP file on GitHub`, `GitHub에서 ZIP 파일 다운로드`],
-  [`Download 'rockbox_sdcard.zip' in the latest release.`, `최신 릴리스에서 'rockbox_sdcard.zip'을 내려받으세요.`],
+  [`Download 'allsdcard.zip' in the latest release.`, `최신 릴리스에서 'allsdcard.zip'을 내려받으세요.`],
   [`Extract the ZIP file`, `ZIP 파일 압축 풀기`],
   [`Once extracted, you should see a '.rockbox' and '.system' folder.*`, `압축을 풀면 '.rockbox'와 '.system' 폴더가 보일 거예요.*`],
   [`Download`, `다운로드`],

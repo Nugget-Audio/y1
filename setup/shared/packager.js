@@ -224,16 +224,18 @@ export async function downloadModularRelease({ deviceId = "y1", programIds = nul
     if (!fflate?.unzipSync) {
       throw new Error("ZIP library (fflate) failed to load.");
     }
-    const merged = new Map();
+    const merged = {};
     const mergeZip = (buf) => {
       const entries = fflate.unzipSync(buf);
       for (const [p, data] of Object.entries(entries)) {
-        if (!p.endsWith("/")) merged.set(p, data);
+        if (!p.endsWith("/")) merged[p] = data;
       }
     };
     mergeZip(systemBytes);
     for (const pz of programZips) mergeZip(pz.bytes);
-    const bytes = buildStoreZip(merged);
+    const bytes = fflate?.zipSync
+      ? fflate.zipSync(merged, { level: 0 })
+      : buildStoreZipFallback(merged);
     return { mode: "modular", device, systemBytes, programZips, bytes };
   }
 
