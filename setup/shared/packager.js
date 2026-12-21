@@ -21,8 +21,8 @@ export const AVAILABLE_DOWNLOADS_URL = "../../downloads/available.json";
 export const SOFTWARE_PACKAGES = [
   { id: "meui", name: "MeUI", url: "../../downloads/meui_pkg.zip", defaultSelected: true, available: true },
   { id: "rockbox", name: "Rockbox", url: "../../downloads/rockbox_pkg.zip", defaultSelected: true, available: true },
-  { id: "ytm", name: "YTm", url: "../../downloads/ytm_pkg.zip", defaultSelected: false, available: false },
-  { id: "podbox", name: "PodBox", url: "../../downloads/podbox_pkg.zip", defaultSelected: false, available: false },
+  { id: "pear", name: "Pear", url: "../../downloads/pear_pkg.zip", defaultSelected: false, available: false },
+  { id: "mylunch", name: "MyLunch", url: "../../downloads/mylunch_pkg.zip", defaultSelected: false, available: false },
 ];
 
 export async function loadCatalog() {

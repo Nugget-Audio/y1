@@ -37,25 +37,40 @@ jobs:
           set -euo pipefail
           mkdir -p _site/downloads
           CATALOG="setup/shared/catalog.json"
-          REPO="$(jq -r '.releaseRepo' "$CATALOG")"
-          BASE_URL="https://github.com/${REPO}/releases/latest/download"
+          DEFAULT_REPO="$(jq -r '.releaseRepo' "$CATALOG")"
+          : > _site/downloads/sha256sums.txt
 
-          # Always fetch sha256sums.txt
-          curl -fL --retry 3 "${BASE_URL}/sha256sums.txt" -o _site/downloads/sha256sums.txt
+          # Collect unique repos (default + per-program releaseRepo) and merge their sha256sums.txt
+          REPOS=$(jq -r '([.releaseRepo] + [.programs[].releaseRepo // empty] | unique)[]' "$CATALOG")
+          for repo in $REPOS; do
+            if curl -fsL --retry 2 "https://github.com/${repo}/releases/latest/download/sha256sums.txt" -o /tmp/repo_sums.txt; then
+              cat /tmp/repo_sums.txt >> _site/downloads/sha256sums.txt
+              echo "" >> _site/downloads/sha256sums.txt
+              echo "[+] Merged sha256sums.txt from ${repo}"
+            else
+              echo "[~] No sha256sums.txt in ${repo} (skipped)"
+            fi
+          done
+          rm -f /tmp/repo_sums.txt
 
-          # Fetch all-in-one (allsdcard.zip), decoupled device system ZIPs, and modular
-          # program packages declared in setup/shared/catalog.json (skipping unreleased ones).
-          ASSETS=$(jq -r '([.devices[].allInOneZip, .devices[].systemZip, .programs[].asset] | map(select(. != null)) | unique)[]' "$CATALOG")
+          # Fetch device system/all-in-one ZIPs from default repo, and each program's asset from its own releaseRepo
           AVAIL_JSON="[]"
-          for asset in $ASSETS; do
-            if curl -fsL --retry 2 "${BASE_URL}/${asset}" -o "_site/downloads/${asset}"; then
-              echo "[+] Fetched ${asset}"
+          ENTRIES=$(jq -r --arg def "$DEFAULT_REPO" '
+            ([.devices[] | (.allInOneZip, .systemZip) | select(. != null) | "\($def)\t\(.)"] +
+             [.programs[] | select(.asset != null) | "\(.releaseRepo // $def)\t\(.asset)"]) | unique[]
+          ' "$CATALOG")
+
+          while IFS=$'\t' read -r repo asset; do
+            [[ -z "$asset" ]] && continue
+            url="https://github.com/${repo}/releases/latest/download/${asset}"
+            if curl -fsL --retry 2 "$url" -o "_site/downloads/${asset}"; then
+              echo "[+] Fetched ${asset} from ${repo}"
               AVAIL_JSON=$(jq --arg a "$asset" '. + [$a]' <<<"$AVAIL_JSON")
             else
               rm -f "_site/downloads/${asset}"
-              echo "[~] Optional/unreleased asset not found: ${asset} (skipped)"
+              echo "[~] Optional/unreleased asset not found: ${asset} in ${repo} (skipped)"
             fi
-          done
+          done <<< "$ENTRIES"
           echo "$AVAIL_JSON" > _site/downloads/available.json
 
       - name: Verify SHA-256 checksums

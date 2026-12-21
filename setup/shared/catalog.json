@@ -28,6 +28,7 @@
       "id": "meui",
       "name": "MeUI",
       "asset": "meui_pkg.zip",
+      "releaseRepo": "Nugget-Audio/nugget-y1",
       "devices": ["y1"],
       "defaultSelected": true
     },
@@ -35,8 +36,33 @@
       "id": "rockbox",
       "name": "Rockbox",
       "asset": "rockbox_pkg.zip",
+      "releaseRepo": "Nugget-Audio/rockbox",
       "devices": ["y1"],
       "defaultSelected": true
+    },
+    {
+      "id": "pear",
+      "name": "Pear",
+      "asset": "pear_pkg.zip",
+      "releaseRepo": "Nugget-Audio/pear",
+      "devices": ["y1"],
+      "defaultSelected": false
+    },
+    {
+      "id": "mylunch",
+      "name": "MyLunch",
+      "asset": "mylunch_pkg.zip",
+      "releaseRepo": "Nugget-Audio/mylunch",
+      "devices": ["y1"],
+      "defaultSelected": false
+    },
+    {
+      "id": "ytm",
+      "name": "YouTube Music",
+      "asset": "ytm_pkg.zip",
+      "releaseRepo": "norocoral/ytm-nugget",
+      "devices": ["y1"],
+      "defaultSelected": false
     }
   ]
 }
