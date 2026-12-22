@@ -7,6 +7,12 @@
   },
   "posts": [
     {
+      "slug": "anddboot",
+      "title": "Android + Nugget Dualbooting Method",
+      "titleKo": "Android + Nugget 듀얼 부팅 방법",
+      "date": "2026-12-22"
+    },
+    {
       "slug": "vera2d2",
       "title": "Release Nugget Ver 2.2",
       "titleKo": "Nugget 버전 2.2 출시 공지",
